@@ -51,6 +51,8 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp ) {
 	$wp->add_section( 'hz_portada', array( 'title' => 'Portada', 'priority' => 25 ) );
 	$wp->add_setting( 'hz_portada_titulo', array( 'default' => hanzing_portada( 'titulo' ), 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp->add_control( 'hz_portada_titulo', array( 'label' => 'Titular (máximo dos líneas)', 'section' => 'hz_portada' ) );
+	$wp->add_setting( 'hz_rango_gramaje', array( 'default' => '580–800', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp->add_control( 'hz_rango_gramaje', array( 'label' => 'Rango de gramajes en la barra de cifras (g/m²)', 'section' => 'hz_portada' ) );
 	$wp->add_setting( 'hz_portada_texto', array( 'default' => hanzing_portada( 'texto' ), 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp->add_control( 'hz_portada_texto', array( 'label' => 'Texto bajo el titular', 'section' => 'hz_portada', 'type' => 'textarea' ) );
 	foreach ( array( 1, 2, 3 ) as $n ) {

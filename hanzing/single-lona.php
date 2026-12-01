@@ -2,13 +2,16 @@
 get_header();
 the_post();
 $l      = hanzing_lona();
-$msg    = 'Hola, quiero cotizar Lona ' . $l['nombre'] . ' g/m² FIERAFLEX.';
+$msg    = 'Hola, quiero cotizar ' . $l['titulo'] . ( $l['gramaje'] ? ' g/m²' : '' ) . ' FIERAFLEX.';
+// Material y tratamientos solo si constan en una ficha técnica de lona (las lonas con gramaje).
+$es_lona = $l['gramaje'] > 0;
 $hechos = array_filter( array(
-	'Gramaje'             => $l['gramaje'] . ' g/m²',
+	( $l['gramaje'] ? 'Gramaje' : 'Calibre' ) => $l['medida'],
 	'Paso de luz'         => $l['luz'],
-	'Material'            => 'PVC de alto peso molecular sobre tejido de poliéster de alta resistencia',
-	'Tratamientos'        => 'Impermeable, anti-UV, antibacteriana y antimoho',
+	'Material'            => $es_lona ? 'PVC de alto peso molecular sobre tejido de poliéster de alta resistencia' : 'PVC transparente',
+	'Tratamientos'        => $es_lona ? 'Impermeable, anti-UV, antibacteriana y antimoho' : '',
 	'Uso'                 => 'Interior y exterior',
+	'Ficha técnica'       => $l['ficha_url'] || $l['specs'] ? '' : 'En preparación. Pídela por WhatsApp.',
 	'Colores'             => $l['colores'],
 	'Ideal para'          => implode( ', ', $l['usos'] ),
 	'Presentación'        => $l['rollo'] . '. Sin pedido mínimo.',
@@ -18,16 +21,16 @@ $otras  = array_filter( hanzing_lonas(), fn( $o ) => $o['id'] !== $l['id'] );
 <?php
 ob_start();
 ?>
-<p class="panel__peso"><strong><?php echo (int) $l['gramaje']; ?></strong> g/m²<?php echo $l['luz'] ? ' · ' . esc_html( preg_replace( '/,.*$/', '', $l['luz'] ) ) : ''; ?> · <?php echo esc_html( $l['rollo'] ); ?></p>
+<p class="panel__peso"><strong><?php echo esc_html( $l['medida'] ); ?></strong><?php echo $l['luz'] ? ' · ' . esc_html( preg_replace( '/,.*$/', '', $l['luz'] ) ) : ''; ?> · <?php echo esc_html( $l['rollo'] ); ?></p>
 <div class="actions">
-	<a class="button button--accent" href="<?php echo esc_url( hanzing_whatsapp( $msg ) ); ?>" target="_blank" rel="noopener"><?php echo hanzing_icon( 'whatsapp' ); ?> Cotizar esta lona</a>
+	<a class="button button--accent" href="<?php echo esc_url( hanzing_whatsapp( $msg ) ); ?>" target="_blank" rel="noopener"><?php echo hanzing_icon( 'whatsapp' ); ?> Cotizar <?php echo $l['gramaje'] ? 'esta lona' : 'este producto'; ?></a>
 	<?php if ( $l['ficha_url'] ) : ?><a class="button button--outline" href="<?php echo esc_url( $l['ficha_url'] ); ?>" target="_blank" rel="noopener" download>Ficha técnica</a><?php endif; ?>
 </div>
 <?php
 get_template_part( 'template-parts/page-hero', null, array(
 	'foto'   => $l['muestra_id'] ?: $l['aplicacion_id'],
-	'alt'    => $l['muestra_id'] ? 'Lona ' . $l['nombre'] . ' FIERAFLEX, muestra del material' : $l['aplicacion_alt'],
-	'titulo' => 'Lona ' . $l['nombre'],
+	'alt'    => $l['muestra_id'] ? $l['titulo'] . ' FIERAFLEX, muestra del material' : $l['aplicacion_alt'],
+	'titulo' => $l['titulo'],
 	'lead'   => $l['resumen'],
 	'crumbs' => array( array( 'Lonas', get_post_type_archive_link( 'lona' ) ) ),
 	'extra'  => ob_get_clean(),

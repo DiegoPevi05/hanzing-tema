@@ -18,9 +18,9 @@ $otros = hanzing_otros();
 				<?php foreach ( $lonas as $n => $l ) : ?>
 					<li data-reveal style="--i:<?php echo (int) $n % 3; ?>">
 						<?php if ( $l['ficha_url'] ) : ?>
-							<a href="<?php echo esc_url( $l['ficha_url'] ); ?>" target="_blank" rel="noopener" download><?php echo hanzing_icon( 'pdf' ); ?><span><strong>Lona <?php echo esc_html( $l['nombre'] ); ?></strong><small><?php echo (int) $l['gramaje']; ?> g/m² · Ficha técnica</small></span><em>Descargar</em></a>
+							<a href="<?php echo esc_url( $l['ficha_url'] ); ?>" target="_blank" rel="noopener" download><?php echo hanzing_icon( 'pdf' ); ?><span><strong><?php echo esc_html( $l['nombre'] ); ?></strong><small><?php echo esc_html( $l['medida'] ); ?> · Ficha técnica</small></span><em>Descargar</em></a>
 						<?php else : ?>
-							<a href="<?php echo esc_url( hanzing_whatsapp( 'Hola, me pueden enviar la ficha técnica de la Lona ' . $l['nombre'] . ' FIERAFLEX?' ) ); ?>" target="_blank" rel="noopener"><?php echo hanzing_icon( 'pdf' ); ?><span><strong>Lona <?php echo esc_html( $l['nombre'] ); ?></strong><small><?php echo (int) $l['gramaje']; ?> g/m² · Bajo solicitud</small></span><em>Solicitar</em></a>
+							<a href="<?php echo esc_url( hanzing_whatsapp( 'Hola, me pueden enviar la ficha técnica de ' . $l['nombre'] . ' FIERAFLEX?' ) ); ?>" target="_blank" rel="noopener"><?php echo hanzing_icon( 'pdf' ); ?><span><strong><?php echo esc_html( $l['nombre'] ); ?></strong><small><?php echo esc_html( $l['medida'] ); ?> · Bajo solicitud</small></span><em>Solicitar</em></a>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>

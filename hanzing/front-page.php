@@ -8,10 +8,9 @@
 get_header();
 $lonas = hanzing_lonas();
 $foto  = (int) get_theme_mod( 'hz_portada_foto1' ) ?: hanzing_foto_id( 'almacen-rollos' ) ?: hanzing_foto_id( 'rollos-colores' );
-$pesos = array_filter( array_column( $lonas, 'gramaje' ) );
 $cifras = array(
 	array( '50 m', 'por rollo, más material por tu inversión' ),
-	array( $pesos ? min( $pesos ) . '–' . max( $pesos ) : '540–800', 'g/m² en ' . count( $lonas ) . ' líneas de lona de PVC' ),
+	array( get_theme_mod( 'hz_rango_gramaje', '580–800' ), 'g/m² en lonas de PVC' ),
 	array( '24', 'colores en lona traslúcida 610' ),
 	array( '1 rollo', 'es suficiente: sin pedido mínimo' ),
 );

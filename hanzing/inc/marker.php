@@ -41,7 +41,7 @@ function hanzing_pieza( $l, $x, $y, $w, $h, $i, $from, $uid ) {
 	$lw   = min( $w - 24, 260 );
 	ob_start();
 	?>
-	<a class="mk-piece" href="<?php echo esc_url( $l['url'] ); ?>" aria-label="<?php echo esc_attr( 'Lona ' . $l['nombre'] . ', ' . $l['gramaje'] . ' g/m². ' . $l['resumen'] ); ?>"
+	<a class="mk-piece" href="<?php echo esc_url( $l['url'] ); ?>" aria-label="<?php echo esc_attr( $l['titulo'] . ', ' . $l['medida'] . '. ' . $l['resumen'] ); ?>"
 		style="--dx:<?php echo esc_attr( $from[0] ); ?>px;--dy:<?php echo esc_attr( $from[1] ); ?>px;--rot:<?php echo esc_attr( $from[2] ); ?>deg;--n:<?php echo (int) $i; ?>">
 		<clipPath id="<?php echo esc_attr( $id ); ?>"><path d="<?php echo esc_attr( $path ); ?>"/></clipPath>
 		<g clip-path="url(#<?php echo esc_attr( $id ); ?>)">

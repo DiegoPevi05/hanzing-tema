@@ -56,18 +56,18 @@ function hz_seed_post( $type, $slug, $data ) {
 
 $lonas = array(
 	array(
-		'slug' => 'lona-traspaulin-540', 'title' => 'Traspaulín 540', 'order' => 1, 'gramaje' => 540, 'luz' => 'transparente',
+		'slug' => 'lona-traspaulin-610', 'title' => 'Traspaulín 610', 'order' => 1, 'gramaje' => 610, 'luz' => 'transparente',
 		'excerpt' => 'Lona transparente para donde hace falta ver a través.',
 		'content' => 'Lona con acabado transparente para aplicaciones donde la claridad y la visibilidad son fundamentales: ventanas en carpas, cerramientos y cubiertas que no deben quitar la vista.',
-		'usos' => "Ventanas para carpas\nCerramientos\nCubiertas con visibilidad", 'colores' => 'Transparente',
-		'muestra' => array( 'lona-traspaulin.jpg', 'Muestra de lona Traspaulín 540' ),
+		'usos' => "Ventanas para carpas\nCerramientos\nCubiertas con visibilidad", 'colores' => 'Blanco',
+		'muestra' => array( 'lona-traspaulin.jpg', 'Muestra de lona Traspaulín 610 en blanco' ),
 		'app' => array( 'carpa-traslucida.jpg', 'Carpa con cerramientos transparentes en un jardín' ),
 	),
 	array(
 		'slug' => 'lona-traslucida-610', 'specs' => "Material de revestimiento | PVC de alto peso molecular |\nPeso | 610 g/m² | DIN EN ISO 2286-2\nEspesor | 0.50 ± 0.02 mm | DIN EN ISO 2286-2\nTela base | Poliéster 1000D, 14×14 |\nResistencia a la tracción | Longitud ≥ 2,500 · Trama ≥ 2,300 N/5 cm | DIN EN ISO 1421\nFuerza de desgarro | Longitud ≥ 230 · Trama ≥ 110 N | DIN 53363\nResistencia de adherencia | ≥ 50 N/5 cm | DIN EN ISO 2411\nTemperatura de uso | −30 a 70 °C | DIN EN ISO 1876-1\nClasificación de resistencia al fuego | B2 | DIN 4102 / GB 8624", 'ficha' => 'ficha-traslucida-610.jpg', 'title' => 'Traslúcida 610', 'order' => 2, 'gramaje' => 610, 'luz' => 'traslucida',
 		'excerpt' => 'Deja pasar la luz de forma controlada. 24 colores para escoger.',
 		'content' => 'Lona resistente e impermeable que permite el paso controlado de la luz. Multifuncional, durable y disponible en varios colores para personalizar cada proyecto, en interior o exterior.',
-		'usos' => "Toldos\nCarpas\nCubiertas\nCerramientos\nPublicidad", 'colores' => '24 colores para escoger',
+		'usos' => "Toldos\nCarpas\nCubiertas\nCerramientos\nPublicidad", 'colores' => '24 colores',
 		'muestra' => array( 'lona-verde.jpg', 'Muestra de lona Traslúcida 610 en verde' ),
 		'app' => array( 'toldo-terraza.jpg', 'Toldo verde sobre la terraza de un restaurante' ),
 	),
@@ -75,15 +75,15 @@ $lonas = array(
 		'slug' => 'lona-blackout-610', 'specs' => "Material de revestimiento | PVC de alto peso molecular |\nPeso | 610 g/m² | DIN EN ISO 2286-2\nEspesor | 0.50 ± 0.02 mm | DIN EN ISO 2286-2\nTela base | Poliéster 1000D, 14×14 |\nResistencia a la tracción | Longitud ≥ 2,500 · Trama ≥ 2,300 N/5 cm | DIN EN ISO 1421\nFuerza de desgarro | Longitud ≥ 230 · Trama ≥ 110 N | DIN 53363\nResistencia de adherencia | ≥ 50 N/5 cm | DIN EN ISO 2411\nTemperatura de uso | −30 a 70 °C | DIN EN ISO 1876-1\nClasificación de resistencia al fuego | B2 | DIN 4102 / GB 8624", 'ficha' => 'ficha-blackout-610.jpg', 'title' => 'Black out 610', 'order' => 3, 'gramaje' => 610, 'luz' => 'opaca',
 		'excerpt' => 'La black out más versátil: publicidad, banners, fondos y cubiertas.',
 		'content' => 'Lona opaca, resistente y de gran versatilidad que bloquea totalmente la luz. Funciona para múltiples proyectos en distintos sectores, en aplicaciones interiores y exteriores.',
-		'usos' => "Publicidad y banners\nFondos\nCubiertas\nCarpas", 'colores' => '',
-		'muestra' => array( 'lona-roja.jpg', 'Muestra de lona Black out 610 en rojo' ),
+		'usos' => "Publicidad y banners\nFondos\nCubiertas\nCarpas", 'colores' => 'Blanco',
+		'muestra' => array( 'muestra-blanca-610.jpg', 'Muestra de lona Black out 610 en blanco' ),
 		'app' => array( 'carpa-industrial.jpg', 'Carpa industrial de lona blanca usada como almacén' ),
 	),
 	array(
 		'slug' => 'lona-brincolinera-610', 'title' => 'Brincolinera 610', 'order' => 4, 'gramaje' => 610, 'luz' => '',
 		'excerpt' => 'Hecha para brincolines, inflables y lona camionera.',
 		'content' => 'Lona resistente y flexible diseñada para brincolines e inflables. Soporta fricción, peso, uso continuo y condiciones exteriores. También se usa como lona camionera.',
-		'usos' => "Brincolines\nInflables\nLona camionera", 'colores' => '',
+		'usos' => "Brincolines\nInflables\nLona camionera", 'colores' => 'Varios colores',
 		'muestra' => array( 'muestra-amarilla.jpg', 'Lona Brincolinera 610, muestra del material en amarillo' ),
 		'app' => array( 'lona-camionera.jpg', 'Camión con caja cubierta de lona amarilla' ),
 	),
@@ -91,7 +91,7 @@ $lonas = array(
 		'slug' => 'lona-blackout-680', 'specs' => "Material de revestimiento | PVC de alto peso molecular |\nPeso | 680 g/m² | DIN EN ISO 2286-2\nEspesor | 0.60 ± 0.02 mm | DIN EN ISO 2286-2\nTela base | Poliéster 1000D, 14×14 |\nResistencia a la tracción | Longitud ≥ 2,500 · Trama ≥ 2,300 N/5 cm | DIN EN ISO 1421\nFuerza de desgarro | Longitud ≥ 230 · Trama ≥ 110 N | DIN 53363\nResistencia de adherencia | ≥ 50 N/5 cm | DIN EN ISO 2411\nTemperatura de uso | −30 a 70 °C | DIN EN ISO 1876-1\nClasificación de resistencia al fuego | B2 | DIN 4102 / GB 8624", 'ficha' => 'ficha-blackout-680.jpg', 'title' => 'Black out 680', 'order' => 5, 'gramaje' => 680, 'luz' => 'opaca',
 		'excerpt' => 'Para carpas de eventos: flexible y rápida de instalar.',
 		'content' => 'Lona opaca que marca la diferencia en carpas para eventos. Su flexibilidad y adaptabilidad hacen que la instalación sea sencilla y rápida.',
-		'usos' => "Carpas para eventos\nVelarias\nCubiertas", 'colores' => '',
+		'usos' => "Carpas para eventos\nVelarias\nCubiertas", 'colores' => 'Blanco',
 		'muestra' => array( 'lona-blanca.jpg', 'Muestra de lona Black out 680 en blanco' ),
 		'app' => array( 'velaria-escuela.jpg', 'Velaria blanca tensada sobre el patio de una escuela' ),
 	),
@@ -99,11 +99,25 @@ $lonas = array(
 		'slug' => 'lona-blackout-800', 'specs' => "Material de revestimiento | PVC de alto peso molecular |\nPeso | 800 g/m² | DIN EN ISO 2286-2\nEspesor | 0.80 ± 0.02 mm | DIN EN ISO 2286-2\nTela base | Poliéster 1000D, 14×14 |\nResistencia a la tracción | Longitud ≥ 2,500 · Trama ≥ 2,300 N/5 cm | DIN EN ISO 1421\nFuerza de desgarro | Longitud ≥ 230 · Trama ≥ 110 N | DIN 53363\nResistencia de adherencia | ≥ 50 N/5 cm | DIN EN ISO 2411\nTemperatura de uso | −30 a 70 °C | DIN EN ISO 1876-1\nClasificación de resistencia al fuego | B2 | DIN 4102 / GB 8624", 'ficha' => 'ficha-blackout-800.jpg', 'title' => 'Black out 800', 'order' => 6, 'gramaje' => 800, 'luz' => 'opaca',
 		'excerpt' => 'Máxima cobertura para naves avícolas y proyectos arquitectónicos.',
 		'content' => 'Nuestra lona más pesada. Totalmente opaca, pensada para proyectos avícolas, arquitectónicos y cualquier aplicación que requiera máxima cobertura y resistencia a la tensión.',
-		'usos' => "Naves avícolas\nProyectos arquitectónicos\nCubiertas industriales", 'colores' => '',
-		'muestra' => array( 'muestra-gris.jpg', 'Lona Black out 800, muestra del material' ),
+		'usos' => "Naves avícolas\nProyectos arquitectónicos\nCubiertas industriales", 'colores' => 'Blanco',
+		'muestra' => array( 'muestra-blanca-800.jpg', 'Muestra de lona Black out 800 en blanco' ),
 		'app' => array( 'nave-agricola.jpg', 'Nave agrícola techada con lona en un campo de cultivo' ),
 	),
+	array(
+		'slug' => 'hule-cristal-060', 'title' => 'Hule Cristal 0.60 mm', 'order' => 7, 'gramaje' => 0, 'calibre' => '0.60 mm', 'luz' => 'transparente', 'rollo' => 'En rollo (consulta medidas)',
+		'excerpt' => 'PVC transparente de 0.60 mm para ventanas de carpas y cerramientos.',
+		'content' => 'Película de PVC transparente de 0.60 mm de espesor. Se usa para ventanas en carpas para eventos, cortinas y cerramientos donde hace falta ver a través y proteger del viento y la lluvia.',
+		'usos' => "Ventanas para carpas\nCortinas y cerramientos", 'colores' => 'Transparente',
+		'muestra' => array( 'hule-cristal.jpg', 'Hule Cristal de 0.60 mm, muestra del material transparente' ),
+		'app' => array( 'carpa-traslucida.jpg', 'Carpa con ventanas transparentes en un jardín' ),
+	),
 );
+
+// La Traspaulín se publicó como «540»: se renombra la entrada (WordPress redirige la dirección vieja).
+$hz_vieja = get_page_by_path( 'lona-traspaulin-540', OBJECT, 'lona' );
+if ( $hz_vieja && ! get_page_by_path( 'lona-traspaulin-610', OBJECT, 'lona' ) ) {
+	wp_update_post( array( 'ID' => $hz_vieja->ID, 'post_name' => 'lona-traspaulin-610' ) );
+}
 
 foreach ( $lonas as $l ) {
 	$id = hz_seed_post( 'lona', $l['slug'], array(
@@ -113,13 +127,14 @@ foreach ( $lonas as $l ) {
 		'menu_order'   => $l['order'],
 	) );
 	update_post_meta( $id, 'gramaje', $l['gramaje'] );
+	update_post_meta( $id, 'calibre', $l['calibre'] ?? '' );
 	update_post_meta( $id, 'paso_luz', $l['luz'] );
 	update_post_meta( $id, 'usos', $l['usos'] );
 	update_post_meta( $id, 'colores', $l['colores'] );
 	set_post_thumbnail( $id, hz_seed_image( $l['muestra'][0], $l['muestra'][1] ) );
 	update_post_meta( $id, 'aplicacion_id', hz_seed_image( $l['app'][0], $l['app'][1] ) );
 	update_post_meta( $id, 'aplicacion_alt', $l['app'][1] );
-	update_post_meta( $id, 'rollo', 'Rollo de 50 m' );
+	update_post_meta( $id, 'rollo', $l['rollo'] ?? 'Rollo de 50 m' );
 	update_post_meta( $id, 'especificaciones', $l['specs'] ?? '' );
 	update_post_meta( $id, 'ficha_id', ! empty( $l['ficha'] ) ? hz_seed_image( $l['ficha'], 'Ficha técnica ' . $l['title'] ) : 0 );
 	WP_CLI::log( "Lona: {$l['title']} ($id)" );
@@ -179,7 +194,6 @@ $paginas = array(
 	'nosotros'  => array( 'FIERAFLEX y Grupo Hanzing', 'Dos marcas, una visión y un mismo respaldo: FIERAFLEX es la marca de lonas de PVC de Grupo Hanzing.' ),
 	'terminos-y-condiciones' => array( 'Términos y condiciones', 'Condiciones de uso del sitio, cotizaciones, envíos y reclamos de FIERAFLEX.' ),
 	'politica-de-privacidad' => array( 'Política de privacidad', 'Aviso de privacidad: qué datos recabamos, para qué los usamos y cómo ejercer tus derechos.' ),
-	'libro-de-reclamaciones' => array( 'Libro de reclamaciones', 'Registra un reclamo o una queja sobre tu pedido. Te enviamos una copia a tu correo.' ),
 	'contacto'  => array( 'Cotiza tu lona', 'Dinos qué lona buscas, cuántos rollos y para qué proyecto. Te contestamos casi de inmediato por WhatsApp en horario de atención.' ),
 );
 $page_ids = array();
@@ -190,6 +204,10 @@ foreach ( array( 'terminos-y-condiciones', 'politica-de-privacidad' ) as $legal 
 	update_post_meta( $page_ids[ $legal ], '_wp_page_template', 'page-legal.php' );
 }
 update_option( 'wp_page_for_privacy_policy', $page_ids['politica-de-privacidad'] );
+$hz_libro = get_page_by_path( 'libro-de-reclamaciones' );
+if ( $hz_libro ) {
+	wp_update_post( array( 'ID' => $hz_libro->ID, 'post_status' => 'draft' ) );
+}
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $page_ids['inicio'] );
 
@@ -206,12 +224,12 @@ foreach ( array( 'servicios', 'nosotros', 'contacto', 'terminos-y-condiciones', 
 /* ---------- Industrias ---------- */
 
 $industrias = array(
-	'toldos'     => array( 'Toldos y fachadas', 'toldo-fachada.jpg', 'Toldo verde en la fachada de un café', 'Toldos, cerramientos y cubiertas con luz filtrada y color: traslúcida en 24 colores o black out.', array( 'lona-traslucida-610', 'lona-blackout-610', 'lona-traspaulin-540' ) ),
-	'velarias'   => array( 'Velarias y domos', 'velaria-jardin.jpg', 'Velaria blanca tensada en un jardín', 'Velarias, domos y cubiertas tensadas que piden resistencia a la tracción y estabilidad.', array( 'lona-blackout-680', 'lona-blackout-800', 'lona-traslucida-610' ) ),
-	'carpas'     => array( 'Carpas y eventos', 'carpa-boda.jpg', 'Carpa blanca montada para una boda', 'Carpas para eventos: lona opaca para sombra total y transparente para ventanas.', array( 'lona-blackout-680', 'lona-blackout-610', 'lona-traspaulin-540' ) ),
+	'toldos'     => array( 'Toldos y fachadas', 'toldo-fachada.jpg', 'Toldo verde en la fachada de un café', 'Toldos, cortinas y cubiertas con luz filtrada y color: Traslúcida en 24 colores.', array( 'lona-traslucida-610', 'lona-traspaulin-610' ) ),
+	'velarias'   => array( 'Velarias y domos', 'velaria-jardin.jpg', 'Velaria blanca tensada en un jardín', 'Velarias y domos que piden resistencia a la tracción y estabilidad.', array( 'lona-blackout-800' ) ),
+	'carpas'     => array( 'Carpas y eventos', 'carpa-boda.jpg', 'Carpa blanca montada para una boda', 'Carpas para eventos: lona opaca para sombra total y Hule Cristal para ventanas.', array( 'lona-blackout-610', 'lona-blackout-680', 'hule-cristal-060' ) ),
 	'inflables'  => array( 'Inflables y brincolines', 'brincolin.jpg', 'Brincolín inflable', 'Lona que soporta fricción, peso y uso continuo para fabricar brincolines e inflables.', array( 'lona-brincolinera-610' ) ),
-	'industrial' => array( 'Industrial y naves', 'cubierta-industrial.jpg', 'Cubierta industrial de lona', 'Cubiertas industriales, naves avícolas y proyectos que piden máxima cobertura.', array( 'lona-blackout-800', 'lona-blackout-680' ) ),
-	'transporte' => array( 'Transporte', 'lona-camionera.jpg', 'Camión con caja cubierta de lona', 'Lona de uso rudo para cubrir cajas y cargas.', array( 'lona-brincolinera-610', 'lona-blackout-610' ) ),
+	'industrial' => array( 'Industrial y naves', 'cubierta-industrial.jpg', 'Cubierta industrial de lona', 'Cubiertas industriales y proyectos que piden máxima cobertura.', array( 'lona-blackout-680', 'lona-blackout-800' ) ),
+	'transporte' => array( 'Transporte', 'lona-camionera.jpg', 'Camión con caja cubierta de lona', 'Cubiertas de uso rudo 100% impermeables para proteger tu carga en ruta contra lluvia, sol y fricción. Ideales para cajas, redilas y plataformas.', array( 'lona-traslucida-610', 'lona-brincolinera-610' ) ),
 );
 // Industrias que ya no se usan.
 foreach ( array( 'eventos', 'naves', 'publicidad' ) as $vieja ) {
@@ -232,6 +250,9 @@ foreach ( $industrias as $slug => $d ) {
 	foreach ( $d[4] as $lona_slug ) {
 		$asignar[ $lona_slug ][] = $tid;
 	}
+}
+foreach ( get_posts( array( 'post_type' => 'lona', 'posts_per_page' => -1, 'post_status' => 'any' ) ) as $hz_l ) {
+	wp_set_object_terms( $hz_l->ID, array(), 'industria' );
 }
 foreach ( $asignar as $lona_slug => $tids ) {
 	$p = get_page_by_path( $lona_slug, OBJECT, 'lona' );

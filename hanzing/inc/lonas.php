@@ -40,6 +40,7 @@ add_action( 'init', function () {
 		'especificaciones' => 'string',
 		'ficha_id'       => 'integer',
 		'rollo'          => 'string',
+		'calibre'        => 'string',
 	);
 	foreach ( $campos as $key => $type ) {
 		register_post_meta( 'lona', $key, array(
@@ -86,6 +87,10 @@ function hanzing_lona( $post = null ) {
 		'specs'          => hanzing_specs( get_post_meta( $post->ID, 'especificaciones', true ) ),
 		'ficha_url'      => ( $f = (int) get_post_meta( $post->ID, 'ficha_id', true ) ) ? wp_get_attachment_url( $f ) : '',
 		'rollo'          => get_post_meta( $post->ID, 'rollo', true ) ?: 'Rollo de 50 m',
+		'calibre'        => get_post_meta( $post->ID, 'calibre', true ),
+		// Medida que se muestra: el gramaje o, si no tiene, el calibre (espesor).
+		'titulo'         => ( (int) get_post_meta( $post->ID, 'gramaje', true ) ? 'Lona ' : '' ) . get_the_title( $post ),
+		'medida'         => ( $g = (int) get_post_meta( $post->ID, 'gramaje', true ) ) ? $g . ' g/m²' : (string) get_post_meta( $post->ID, 'calibre', true ),
 	);
 }
 
@@ -130,7 +135,10 @@ function hanzing_lona_metabox( $post ) {
 	</style>
 	<div class="hz-fields">
 		<label>Gramaje (g/m²)
-			<input type="number" name="hz[gramaje]" min="1" step="1" value="<?php echo esc_attr( $v( 'gramaje' ) ); ?>" required>
+			<input type="number" name="hz[gramaje]" min="0" step="1" value="<?php echo esc_attr( $v( 'gramaje' ) ); ?>">
+		</label>
+		<label>Calibre (si se vende por espesor, p. ej. «0.60 mm»; deja el gramaje vacío)
+			<input type="text" name="hz[calibre]" value="<?php echo esc_attr( $v( 'calibre' ) ); ?>" placeholder="0.60 mm">
 		</label>
 		<label>Paso de luz
 			<select name="hz[paso_luz]">
@@ -222,6 +230,7 @@ add_action( 'save_post_lona', function ( $post_id ) {
 	update_post_meta( $post_id, 'aplicacion_id', absint( $in['aplicacion_id'] ?? 0 ) );
 	update_post_meta( $post_id, 'aplicacion_alt', sanitize_text_field( $in['aplicacion_alt'] ?? '' ) );
 	update_post_meta( $post_id, 'rollo', sanitize_text_field( $in['rollo'] ?? '' ) );
+	update_post_meta( $post_id, 'calibre', sanitize_text_field( $in['calibre'] ?? '' ) );
 	update_post_meta( $post_id, 'especificaciones', sanitize_textarea_field( $in['especificaciones'] ?? '' ) );
 	update_post_meta( $post_id, 'ficha_id', absint( $in['ficha_id'] ?? 0 ) );
 } );
@@ -234,7 +243,7 @@ add_filter( 'manage_lona_posts_columns', function ( $cols ) {
 } );
 add_action( 'manage_lona_posts_custom_column', function ( $col, $id ) {
 	if ( 'gramaje' === $col ) {
-		echo esc_html( get_post_meta( $id, 'gramaje', true ) . ' g/m²' );
+		echo esc_html( hanzing_lona( $id )['medida'] );
 	}
 	if ( 'paso_luz' === $col ) {
 		$luz = get_post_meta( $id, 'paso_luz', true );

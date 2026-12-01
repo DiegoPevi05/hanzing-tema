@@ -43,7 +43,7 @@ $simples    = array( 'servicios' => 'Servicios', 'nosotros' => 'Empresa', 'conta
 					<div class="sub" id="sub-lonas">
 						<ul class="sub__list">
 							<?php foreach ( $lonas_menu as $l ) : ?>
-								<li><a href="<?php echo esc_url( $l['url'] ); ?>"><span><?php echo esc_html( $l['nombre'] ); ?></span><small><?php echo (int) $l['gramaje']; ?> g/m²<?php echo $l['luz'] ? ' · ' . esc_html( preg_replace( '/,.*$/', '', $l['luz'] ) ) : ''; ?></small></a></li>
+								<li><a href="<?php echo esc_url( $l['url'] ); ?>"><span><?php echo esc_html( $l['nombre'] ); ?></span><small><?php echo esc_html( $l['medida'] ); ?><?php echo $l['luz'] ? ' · ' . esc_html( preg_replace( '/,.*$/', '', $l['luz'] ) ) : ''; ?></small></a></li>
 							<?php endforeach; ?>
 						</ul>
 						<p class="sub__foot"><a href="<?php echo esc_url( get_post_type_archive_link( 'lona' ) ); ?>">Comparar todas las lonas →</a></p>

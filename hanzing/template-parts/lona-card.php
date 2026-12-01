@@ -5,7 +5,7 @@
  */
 $l      = $args['lona'];
 $foto   = $l['muestra_id'] ?: $l['aplicacion_id'];
-$alt    = $l['muestra_id'] ? 'Lona ' . $l['nombre'] . ' FIERAFLEX, muestra del material' : $l['aplicacion_alt'];
+$alt    = $l['muestra_id'] ? $l['titulo'] . ' FIERAFLEX, muestra del material' : $l['aplicacion_alt'];
 $esp    = '';
 foreach ( $l['specs'] as $sp ) {
 	if ( 0 === stripos( $sp['nombre'], 'Espesor' ) ) {
@@ -24,7 +24,7 @@ $datos = array_filter( array(
 		<div class="card__body">
 			<div class="card__title">
 				<h3><?php echo esc_html( $l['nombre'] ); ?></h3>
-				<span class="card__peso"><?php echo (int) $l['gramaje']; ?> g/m²</span>
+				<span class="card__peso"><?php echo esc_html( $l['medida'] ); ?></span>
 			</div>
 			<dl class="card__datos">
 				<?php foreach ( $datos as $k => $v ) : ?>

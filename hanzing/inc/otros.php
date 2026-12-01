@@ -7,7 +7,6 @@ defined( 'ABSPATH' ) || exit;
 
 function hanzing_otros_defaults() {
 	return implode( "\n", array(
-		'Hule cristal | Rollo de PVC transparente.',
 		'Membrana | Rollo de membrana. Pregunta por especificaciones.',
 		'Lona de uso rudo para camiones | Para cubrir cajas y cargas.',
 		'Motores de aire (sopladores) | Para inflables y brincolines.',

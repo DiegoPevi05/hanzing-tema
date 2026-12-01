@@ -5,7 +5,7 @@
  * El área de cada pieza es proporcional a su gramaje. Escritorio horizontal, teléfono vertical.
  */
 
-$lonas = hanzing_lonas();
+$lonas = array_values( array_filter( hanzing_lonas(), fn( $l ) => $l['gramaje'] > 0 ) );
 if ( ! $lonas ) {
 	return;
 }
@@ -34,7 +34,7 @@ $desde  = array( array( -260, -120, -9 ), array( 220, -160, 8 ), array( 160, 180
 <section class="acomodo section" aria-labelledby="acomodo-title">
 	<div class="wrap">
 		<div class="head">
-			<h2 id="acomodo-title" data-reveal>Seis lonas, cortadas de un rollo</h2>
+			<h2 id="acomodo-title" data-reveal>Las lonas, cortadas de un rollo</h2>
 			<p class="lead" data-reveal style="--i:1">Así se acomoda un marcador de corte en el taller: sin desperdicio. Cada pieza ocupa lo que pesa su lona; toca una para ver su ficha.</p>
 		</div>
 
