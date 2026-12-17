@@ -232,6 +232,87 @@
 		} );
 	} );
 
+	/* ---------- Reproductor Cinema Stage, Reels y videos bajo demanda ---------- */
+	function pausarOtrosVideos( actual ) {
+		document.querySelectorAll( 'video:not([data-autoplay])' ).forEach( ( v ) => {
+			if ( v !== actual && ! v.paused ) v.pause();
+		} );
+	}
+
+	document.querySelectorAll( '[data-vstage]' ).forEach( ( stage ) => {
+		const video  = stage.querySelector( '[data-vs-video]' );
+		const cover  = stage.querySelector( '[data-vs-play]' );
+		const poster = stage.querySelector( '[data-vs-poster]' );
+		const blur   = stage.querySelector( '[data-vs-blur]' );
+		const title  = stage.querySelector( '[data-vs-title]' );
+		const note   = stage.querySelector( '[data-vs-note]' );
+		const count  = stage.querySelector( '[data-vs-count]' );
+		const items  = [ ...stage.querySelectorAll( '[data-vs-item]' ) ];
+		if ( ! video || ! cover ) return;
+
+		const reproducir = () => {
+			pausarOtrosVideos( video );
+			cover.classList.add( 'is-hidden' );
+			video.controls = true;
+			video.play().catch( () => {} );
+		};
+
+		cover.addEventListener( 'click', reproducir );
+
+		items.forEach( ( btn ) => {
+			btn.addEventListener( 'click', () => {
+				items.forEach( ( b ) => {
+					const on = b === btn;
+					b.classList.toggle( 'is-active', on );
+					b.setAttribute( 'aria-pressed', String( on ) );
+				} );
+				const mp4 = btn.dataset.mp4 || '';
+				const pos = btn.dataset.poster || '';
+				const tit = btn.dataset.titulo || '';
+				const not = btn.dataset.nota || '';
+				const idx = Number( btn.dataset.index || 0 ) + 1;
+
+				if ( title ) title.textContent = tit;
+				if ( note ) note.textContent = not;
+				if ( count ) count.textContent = `${ String( idx ).padStart( 2, '0' ) } / ${ String( items.length ).padStart( 2, '0' ) }`;
+				if ( poster && pos ) { poster.src = pos; poster.alt = tit; }
+				if ( blur ) { blur.src = pos; blur.hidden = ! pos; }
+				cover.setAttribute( 'aria-label', `Reproducir ${ tit }` );
+
+				const src = video.querySelector( 'source' );
+				if ( src && src.getAttribute( 'src' ) !== mp4 ) {
+					video.pause();
+					src.setAttribute( 'src', mp4 );
+					if ( pos ) video.setAttribute( 'poster', pos );
+					video.load();
+				}
+				reproducir();
+			} );
+		} );
+	} );
+
+	document.querySelectorAll( '[data-vplay]' ).forEach( ( box ) => {
+		const video = box.querySelector( 'video' );
+		const cover = box.querySelector( 'button' );
+		if ( ! video || ! cover ) return;
+		cover.addEventListener( 'click', () => {
+			pausarOtrosVideos( video );
+			cover.classList.add( 'is-hidden' );
+			video.controls = true;
+			video.play().catch( () => {} );
+		} );
+	} );
+
+	document.querySelectorAll( '[data-reels]' ).forEach( ( root ) => {
+		const track = root.querySelector( '[data-reels-track]' );
+		const prev  = root.querySelector( '[data-reels-prev]' );
+		const next  = root.querySelector( '[data-reels-next]' );
+		if ( ! track ) return;
+		const step = () => Math.max( 260, track.clientWidth * 0.72 );
+		if ( prev ) prev.addEventListener( 'click', () => track.scrollBy( { left: -step(), behavior: 'smooth' } ) );
+		if ( next ) next.addEventListener( 'click', () => track.scrollBy( { left: step(), behavior: 'smooth' } ) );
+	} );
+
 	/* ---------- Medición para Google Ads / Analytics ----------
 	   Cada clic a WhatsApp, teléfono o correo y cada envío del formulario se manda a
 	   dataLayer (Google Tag Manager) y, si hay etiqueta de Google, como evento de gtag.

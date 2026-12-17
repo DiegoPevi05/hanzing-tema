@@ -53,20 +53,35 @@ get_template_part( 'template-parts/page-hero', null, array(
 			</ul>
 		<?php endif; ?>
 		<?php if ( ! empty( $ind['videos'] ) ) : ?>
-			<div class="videos-grid <?php echo count( $ind['videos'] ) >= 3 ? 'videos-grid--three' : ''; ?>">
-				<?php foreach ( $ind['videos'] as $idx => $v ) : ?>
-					<?php
-					$vurl = ! empty( $v['mp4'] ) ? wp_get_attachment_url( (int) $v['mp4'] ) : '';
-					$vpos = ! empty( $v['poster'] ) ? wp_get_attachment_url( (int) $v['poster'] ) : '';
-					if ( ! $vurl ) { continue; }
-					?>
-					<figure class="video-card video-card--reel" data-reveal style="--i:<?php echo (int) ( $idx % 3 ); ?>">
-						<video controls playsinline muted loop preload="none"<?php echo $vpos ? ' poster="' . esc_url( $vpos ) . '"' : ''; ?>>
-							<source src="<?php echo esc_url( $vurl ); ?>" type="video/mp4">
-						</video>
-						<?php if ( ! empty( $v['titulo'] ) ) : ?><figcaption><?php echo esc_html( $v['titulo'] ); ?></figcaption><?php endif; ?>
-					</figure>
-				<?php endforeach; ?>
+			<div class="reels" data-reels data-reveal>
+				<div class="reels__head">
+					<h3>Videos reales en obra</h3>
+					<div class="reels__nav" aria-label="Navegar videos">
+						<button type="button" class="reels__btn" data-reels-prev aria-label="Video anterior">←</button>
+						<button type="button" class="reels__btn" data-reels-next aria-label="Siguiente video">→</button>
+					</div>
+				</div>
+				<div class="reels__track" data-reels-track>
+					<?php foreach ( $ind['videos'] as $idx => $v ) : ?>
+						<?php
+						$vurl = ! empty( $v['mp4'] ) ? wp_get_attachment_url( (int) $v['mp4'] ) : '';
+						$vpos = ! empty( $v['poster'] ) ? wp_get_attachment_url( (int) $v['poster'] ) : '';
+						if ( ! $vurl ) { continue; }
+						?>
+						<figure class="reel" data-vplay>
+							<div class="reel__media">
+								<video playsinline loop preload="none"<?php echo $vpos ? ' poster="' . esc_url( $vpos ) . '"' : ''; ?>>
+									<source src="<?php echo esc_url( $vurl ); ?>" type="video/mp4">
+								</video>
+								<button type="button" class="reel__cover" aria-label="Reproducir <?php echo esc_attr( $v['titulo'] ?? $ind['nombre'] ); ?>">
+									<?php if ( $vpos ) : ?><img src="<?php echo esc_url( $vpos ); ?>" alt="" loading="lazy"><?php endif; ?>
+									<span class="vplay-btn vplay-btn--sm" aria-hidden="true"><?php echo hanzing_icon( 'play' ); ?></span>
+									<?php if ( ! empty( $v['titulo'] ) ) : ?><span class="reel__title"><?php echo esc_html( $v['titulo'] ); ?></span><?php endif; ?>
+								</button>
+							</div>
+						</figure>
+					<?php endforeach; ?>
+				</div>
 			</div>
 		<?php endif; ?>
 	</div>

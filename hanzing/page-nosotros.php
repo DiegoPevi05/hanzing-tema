@@ -46,34 +46,21 @@ $v_operacion = get_option( 'hanzing_video_operacion', array() );
 			<h2 id="video-title" data-reveal>Míranos trabajar</h2>
 			<p class="lead" data-reveal style="--i:1">Conoce nuestro almacén, carga de pedidos y proceso de fabricación. Más videos en <a class="link" href="<?php echo esc_url( hanzing_contacto( 'youtube' ) ); ?>" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
 		</div>
-		<?php if ( ! empty( $v_fabrica['mp4'] ) || ! empty( $v_almacen['mp4'] ) || ! empty( $v_operacion['mp4'] ) ) : ?>
-			<div class="videos-grid videos-grid--three">
-				<?php if ( ! empty( $v_operacion['mp4'] ) ) : ?>
-					<figure class="video-card video-card--reel" data-reveal>
-						<video controls playsinline preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_operacion['poster'] ?? 0 ) ) ); ?>">
-							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_operacion['mp4'] ) ); ?>" type="video/mp4">
-						</video>
-						<figcaption><strong>Almacén y logística en operación</strong><span>Montacargas, inventario y despacho de rollos</span></figcaption>
-					</figure>
-				<?php endif; ?>
-				<?php if ( ! empty( $v_fabrica['mp4'] ) ) : ?>
-					<figure class="video-card video-card--reel" data-reveal style="--i:1">
-						<video controls playsinline preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_fabrica['poster'] ?? 0 ) ) ); ?>">
-							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_fabrica['mp4'] ) ); ?>" type="video/mp4">
-						</video>
-						<figcaption><strong>Fábrica de lonas de PVC</strong><span>Producción y control de calidad FIERAFLEX</span></figcaption>
-					</figure>
-				<?php endif; ?>
-				<?php if ( ! empty( $v_almacen['mp4'] ) ) : ?>
-					<figure class="video-card video-card--reel" data-reveal style="--i:2">
-						<video controls playsinline muted loop preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_almacen['poster'] ?? 0 ) ) ); ?>">
-							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_almacen['mp4'] ) ); ?>" type="video/mp4">
-						</video>
-						<figcaption><strong>Anaqueles con stock disponible</strong><span>Rollos listos para envío a todo México</span></figcaption>
-					</figure>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
+		<?php
+		$corp_videos = array();
+		if ( ! empty( $v_operacion['mp4'] ) ) {
+			$corp_videos[] = array( 'mp4' => $v_operacion['mp4'], 'poster' => $v_operacion['poster'] ?? 0, 'titulo' => 'Almacén y logística en operación', 'nota' => 'Montacargas, inventario real y despacho de rollos' );
+		}
+		if ( ! empty( $v_fabrica['mp4'] ) ) {
+			$corp_videos[] = array( 'mp4' => $v_fabrica['mp4'], 'poster' => $v_fabrica['poster'] ?? 0, 'titulo' => 'Fábrica de lonas de PVC', 'nota' => 'Producción y control de calidad FIERAFLEX' );
+		}
+		if ( ! empty( $v_almacen['mp4'] ) ) {
+			$corp_videos[] = array( 'mp4' => $v_almacen['mp4'], 'poster' => $v_almacen['poster'] ?? 0, 'titulo' => 'Anaqueles con stock disponible', 'nota' => 'Rollos completos listos para envío a todo México' );
+		}
+		if ( $corp_videos ) {
+			get_template_part( 'template-parts/video-stage', null, array( 'videos' => $corp_videos, 'etiqueta' => 'Almacén y fabricación' ) );
+		}
+		?>
 		<?php if ( $yt ) : ?>
 			<div class="yt" data-yt="<?php echo esc_attr( $yt ); ?>" data-reveal>
 				<button type="button" class="yt__btn" aria-label="Reproducir video de Lonas FIERAFLEX">

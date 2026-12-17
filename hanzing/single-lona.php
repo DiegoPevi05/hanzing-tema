@@ -90,10 +90,28 @@ get_template_part( 'template-parts/page-hero', null, array(
 			<p class="lead" data-reveal style="--i:1">Proyectos y muestras de <?php echo esc_html( $l['titulo'] ); ?> FIERAFLEX.</p>
 		</div>
 		<?php if ( $l['video_url'] ) : ?>
-			<div class="galeria__video-wrap" data-reveal>
-				<video class="galeria__video" controls playsinline preload="metadata"<?php echo $l['video_poster'] ? ' poster="' . esc_url( $l['video_poster'] ) . '"' : ''; ?>>
-					<source src="<?php echo esc_url( $l['video_url'] ); ?>" type="video/mp4">
-				</video>
+			<div class="lona-video" data-vplay data-reveal>
+				<div class="lona-video__media">
+					<?php if ( $l['video_poster'] ) : ?>
+						<img class="vstage__blur" src="<?php echo esc_url( $l['video_poster'] ); ?>" alt="" aria-hidden="true">
+					<?php endif; ?>
+					<video playsinline preload="none"<?php echo $l['video_poster'] ? ' poster="' . esc_url( $l['video_poster'] ) . '"' : ''; ?>>
+						<source src="<?php echo esc_url( $l['video_url'] ); ?>" type="video/mp4">
+					</video>
+					<button type="button" class="vstage__cover" aria-label="Reproducir video de <?php echo esc_attr( $l['titulo'] ); ?>">
+						<?php if ( $l['video_poster'] ) : ?>
+							<img class="vstage__poster" src="<?php echo esc_url( $l['video_poster'] ); ?>" alt="<?php echo esc_attr( $l['titulo'] ); ?>" loading="lazy">
+						<?php endif; ?>
+						<span class="vplay-btn" aria-hidden="true"><?php echo hanzing_icon( 'play' ); ?></span>
+					</button>
+				</div>
+				<div class="lona-video__copy">
+					<span class="lona-video__eyebrow">Video del producto</span>
+					<h3><?php echo esc_html( $l['titulo'] ); ?> en detalle</h3>
+					<p><?php echo esc_html( $l['resumen'] ); ?></p>
+					<p class="lona-video__meta"><strong><?php echo esc_html( $l['medida'] ); ?></strong> · <?php echo esc_html( $l['rollo'] ); ?> · <?php echo esc_html( $l['colores'] ); ?></p>
+					<a class="button button--accent" href="<?php echo esc_url( hanzing_whatsapp( $msg ) ); ?>" target="_blank" rel="noopener"><?php echo hanzing_icon( 'whatsapp' ); ?> Cotizar ahora</a>
+				</div>
 			</div>
 		<?php endif; ?>
 		<?php if ( ! empty( $l['galeria'] ) ) : ?>
