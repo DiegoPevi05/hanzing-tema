@@ -48,7 +48,8 @@ function hanzing_meta_description() {
 	if ( is_singular( 'lona' ) ) {
 		$l   = hanzing_lona();
 		$res = trim( wp_strip_all_tags( $l['resumen'] ) );
-		$ext = trim( $l['titulo'] . ( $l['medida'] ? ' (' . $l['medida'] . ')' : '' ) . ' FIERAFLEX. ' . $res . ' ' . $l['rollo'] . ', sin pedido mínimo y envío a todo México.' );
+		$med = ( $l['medida'] && false === stripos( $l['titulo'], $l['medida'] ) ) ? ' (' . $l['medida'] . ')' : '';
+		$ext = trim( $l['titulo'] . $med . ' FIERAFLEX. ' . $res . ' ' . $l['rollo'] . ', sin pedido mínimo y envío a todo México.' );
 		return mb_strlen( $ext ) > 165 ? mb_substr( $ext, 0, 162 ) . '…' : $ext;
 	}
 	if ( is_singular() && has_excerpt() ) {
@@ -96,8 +97,15 @@ add_filter( 'document_title_parts', function ( $parts ) {
 	if ( is_post_type_archive( 'lona' ) ) {
 		$parts['title'] = 'Lonas de PVC en rollo de 50 m — Catálogo';
 	} elseif ( is_singular( 'lona' ) ) {
-		$l              = hanzing_lona();
-		$parts['title'] = $l['titulo'] . ( $l['medida'] ? ' (' . $l['medida'] . ')' : '' ) . ' en rollo de 50 m';
+		$l      = hanzing_lona();
+		$titulo = $l['titulo'];
+		if ( $l['gramaje'] > 0 && preg_match( '/\b' . preg_quote( (string) $l['gramaje'], '/' ) . '$/', $titulo ) ) {
+			$titulo .= ' g/m²';
+		} elseif ( $l['medida'] && false === stripos( $titulo, $l['medida'] ) ) {
+			$titulo .= ' (' . $l['medida'] . ')';
+		}
+		$sufijo         = false !== stripos( $l['rollo'], '50 m' ) ? ' en rollo de 50 m' : ' en rollo';
+		$parts['title'] = $titulo . $sufijo;
 	} elseif ( is_tax( 'industria' ) ) {
 		$term = get_queried_object();
 		if ( $term ) {
@@ -352,3 +360,12 @@ add_filter( 'robots_txt', function ( $output, $public ) {
 	}
 	return $output;
 }, 20, 2 );
+
+/* ---------- Cache-Control corto para HTML (5 min); estáticos quedan en 7 días vía servidor ---------- */
+add_action( 'send_headers', function () {
+	if ( is_admin() || is_user_logged_in() || is_feed() || headers_sent() ) {
+		return;
+	}
+	header( 'Cache-Control: public, max-age=300, must-revalidate' );
+	header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + 300 ) . ' GMT' );
+}, 99 );

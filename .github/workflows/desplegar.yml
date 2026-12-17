@@ -106,6 +106,40 @@ jobs:
           # En producción (MODO_PRUEBA != si): permitir indexación y activar /wp-sitemap.xml.
           if [ "$MODO_PRUEBA" = "si" ]; then wp option update blog_public 0 --quiet; else wp option update blog_public 1 --quiet; fi
 
+          # Medición vía GTM-53526W8P: asegura que los campos de conversión directa queden vacíos (sin conteo doble).
+          wp theme mod set hz_med_gtm 'GTM-53526W8P' --quiet
+          wp theme mod remove hz_med_gtag --quiet 2>/dev/null || true
+          wp theme mod remove hz_med_conv_whatsapp --quiet 2>/dev/null || true
+          wp theme mod remove hz_med_conv_contacto --quiet 2>/dev/null || true
+
+          # Caché de navegador: HTML máximo 5 min; imágenes, CSS, JS, fuentes y video 7 días.
+          php -r '
+            $f = ".htaccess";
+            $t = is_file($f) ? file_get_contents($f) : "";
+            $t = preg_replace("/\R?# BEGIN HANZING CACHE.*?# END HANZING CACHE\R?/s", "\n", $t);
+            $b = "# BEGIN HANZING CACHE\n"
+               . "<IfModule mod_expires.c>\n"
+               . "  ExpiresActive On\n"
+               . "  ExpiresByType text/html \"access plus 300 seconds\"\n"
+               . "  ExpiresByType image/webp \"access plus 7 days\"\n"
+               . "  ExpiresByType image/jpeg \"access plus 7 days\"\n"
+               . "  ExpiresByType image/png \"access plus 7 days\"\n"
+               . "  ExpiresByType image/svg+xml \"access plus 7 days\"\n"
+               . "  ExpiresByType video/mp4 \"access plus 7 days\"\n"
+               . "  ExpiresByType text/css \"access plus 7 days\"\n"
+               . "  ExpiresByType application/javascript \"access plus 7 days\"\n"
+               . "  ExpiresByType text/javascript \"access plus 7 days\"\n"
+               . "  ExpiresByType font/woff2 \"access plus 7 days\"\n"
+               . "</IfModule>\n"
+               . "<IfModule mod_headers.c>\n"
+               . "  <FilesMatch \"\\.(webp|jpe?g|png|gif|svg|ico|mp4|css|js|woff2?)$\">\n"
+               . "    Header set Cache-Control \"public, max-age=604800\"\n"
+               . "  </FilesMatch>\n"
+               . "</IfModule>\n"
+               . "# END HANZING CACHE\n";
+            file_put_contents($f, rtrim($t) . "\n\n" . $b);
+          '
+
           wp rewrite flush --quiet || true
           wp cache flush --quiet || true
           wp litespeed-purge all --quiet 2>/dev/null || true
