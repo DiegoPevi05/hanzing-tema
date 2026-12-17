@@ -234,10 +234,97 @@
 
 	/* ---------- Reproductor Cinema Stage, Reels y videos bajo demanda ---------- */
 	function pausarOtrosVideos( actual ) {
-		document.querySelectorAll( 'video:not([data-autoplay])' ).forEach( ( v ) => {
+		document.querySelectorAll( 'video:not([data-autoplay]):not([data-rec-video])' ).forEach( ( v ) => {
 			if ( v !== actual && ! v.paused ) v.pause();
 		} );
 	}
+
+	/* ---------- Sección 50/50 en loop encadenado: Almacén → Fábrica → Almacén ---------- */
+	document.querySelectorAll( '[data-recorrido]' ).forEach( ( root ) => {
+		const videos = [ ...root.querySelectorAll( '[data-rec-video]' ) ];
+		const slides = [ ...root.querySelectorAll( '[data-rec-slide]' ) ];
+		const tabs   = [ ...root.querySelectorAll( '[data-rec-tab]' ) ];
+		const badge  = root.querySelector( '[data-rec-badge]' );
+		const toggle = root.querySelector( '[data-rec-toggle]' );
+		if ( videos.length < 2 ) return;
+
+		let idx = 0;
+		let pausedManual = reduce;
+		let inView = false;
+
+		const setProg = ( pct ) => root.style.setProperty( '--prog', `${ Math.max( 0, Math.min( 100, pct ) ).toFixed( 1 ) }%` );
+
+		const activar = ( nuevo, reproducir ) => {
+			idx = ( nuevo + videos.length ) % videos.length;
+			setProg( 0 );
+			videos.forEach( ( v, i ) => {
+				const on = i === idx;
+				v.classList.toggle( 'is-active', on );
+				v.setAttribute( 'aria-hidden', String( ! on ) );
+				if ( ! on ) {
+					v.pause();
+					try { v.currentTime = 0; } catch ( err ) {}
+				}
+			} );
+			slides.forEach( ( s, i ) => {
+				const on = i === idx;
+				s.classList.toggle( 'is-active', on );
+				s.setAttribute( 'aria-hidden', String( ! on ) );
+			} );
+			tabs.forEach( ( t, i ) => {
+				const on = i === idx;
+				t.classList.toggle( 'is-active', on );
+				t.setAttribute( 'aria-selected', String( on ) );
+				if ( on && badge && t.dataset.recLabel ) badge.textContent = t.dataset.recLabel;
+			} );
+			if ( reproducir && ! pausedManual ) {
+				const cur = videos[ idx ];
+				try { cur.currentTime = 0; } catch ( err ) {}
+				cur.play().catch( () => {} );
+			}
+		};
+
+		videos.forEach( ( v, i ) => {
+			v.addEventListener( 'timeupdate', () => {
+				if ( i === idx && v.duration ) setProg( ( v.currentTime / v.duration ) * 100 );
+			} );
+			v.addEventListener( 'ended', () => {
+				if ( i === idx ) activar( idx + 1, inView && ! pausedManual );
+			} );
+		} );
+
+		tabs.forEach( ( t, i ) => {
+			t.addEventListener( 'click', () => {
+				pausedManual = false;
+				if ( toggle ) { toggle.textContent = 'Pausar'; toggle.setAttribute( 'aria-pressed', 'false' ); }
+				activar( i, true );
+			} );
+		} );
+
+		if ( toggle ) {
+			if ( pausedManual ) { toggle.textContent = 'Reanudar'; toggle.setAttribute( 'aria-pressed', 'true' ); }
+			toggle.addEventListener( 'click', () => {
+				pausedManual = ! pausedManual;
+				toggle.textContent = pausedManual ? 'Reanudar' : 'Pausar';
+				toggle.setAttribute( 'aria-pressed', String( pausedManual ) );
+				if ( pausedManual ) videos[ idx ].pause();
+				else videos[ idx ].play().catch( () => {} );
+			} );
+		}
+
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( ( entries ) => {
+				entries.forEach( ( e ) => {
+					inView = e.isIntersecting;
+					if ( inView && ! pausedManual ) videos[ idx ].play().catch( () => {} );
+					else videos[ idx ].pause();
+				} );
+			}, { threshold: 0.25 } ).observe( root );
+		} else if ( ! pausedManual ) {
+			inView = true;
+			videos[ idx ].play().catch( () => {} );
+		}
+	} );
 
 	document.querySelectorAll( '[data-vstage]' ).forEach( ( stage ) => {
 		const video  = stage.querySelector( '[data-vs-video]' );

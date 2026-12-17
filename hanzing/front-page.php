@@ -88,6 +88,8 @@ $video = get_option( 'hanzing_video', array() );
 
 <?php get_template_part( 'template-parts/escala' ); ?>
 
+<?php get_template_part( 'template-parts/recorrido-loop' ); ?>
+
 <section class="section ventajas a-ventajas" aria-labelledby="ventajas-title">
 	<div class="wrap ventajas__grid">
 		<figure class="ventajas__foto a-cortina" data-anim>
