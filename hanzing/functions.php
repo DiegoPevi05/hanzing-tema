@@ -17,6 +17,7 @@ require __DIR__ . '/inc/testimonios.php';
 require __DIR__ . '/inc/medicion.php';
 require __DIR__ . '/inc/otros.php';
 require __DIR__ . '/inc/reclamos.php';
+require __DIR__ . '/inc/seo.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -55,44 +56,6 @@ add_action( 'wp_head', function () {
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
-
-/* Open Graph: título, descripción e imagen al compartir en WhatsApp y redes. */
-add_action( 'wp_head', function () {
-	$titulo = wp_get_document_title();
-	$desc   = is_singular() && has_excerpt() ? get_the_excerpt() : get_bloginfo( 'description' );
-	if ( is_front_page() ) {
-		$desc = hanzing_portada( 'texto' );
-	}
-	$img = is_singular() && has_post_thumbnail() && ! is_page() ? get_the_post_thumbnail_url( null, 'full' ) : wp_get_attachment_url( (int) get_option( 'hanzing_og' ) );
-	printf( '<meta name="description" content="%s">' . "\n", esc_attr( wp_strip_all_tags( $desc ) ) );
-	printf( '<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:site_name" content="FIERAFLEX">' . "\n" );
-	printf( '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">' . "\n", esc_attr( $titulo ), esc_attr( wp_strip_all_tags( $desc ) ), esc_url( home_url( add_query_arg( array() ) ) ) );
-	if ( $img ) {
-		printf( '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">' . "\n", esc_url( $img ) );
-	}
-}, 5 );
-
-/* Datos estructurados del negocio. */
-add_action( 'wp_head', function () {
-	$data = array(
-		'@context'  => 'https://schema.org',
-		'@type'     => 'Store',
-		'name'      => 'FIERAFLEX · Grupo Hanzing',
-		'url'       => home_url( '/' ),
-		'telephone' => '+52 ' . hanzing_contacto( 'telefono' ),
-		'email'     => hanzing_contacto( 'email' ),
-		// Sin calle ni número: solo ciudad, por seguridad del almacén.
-		'address'   => array(
-			'@type'           => 'PostalAddress',
-			'addressLocality' => 'León',
-			'addressRegion'   => 'Guanajuato',
-			'addressCountry'  => 'MX',
-		),
-		'areaServed' => 'MX',
-		'sameAs'    => array_filter( array( hanzing_contacto( 'facebook' ), hanzing_contacto( 'instagram' ), hanzing_contacto( 'youtube' ) ) ),
-	);
-	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
-} );
 
 /* El archivo de lonas muestra todas, en el orden del admin. */
 add_action( 'pre_get_posts', function ( WP_Query $q ) {

@@ -24,7 +24,7 @@ En GitHub → **Settings → Secrets and variables → Actions**:
 | Secret | `SSH_USER` | usuario SSH (`u123456789`) |
 | Secret | `SSH_PRIVATE_KEY` | contenido completo de la clave privada autorizada en hPanel |
 | Secret | `RUTA_WP` | carpeta de WordPress del enlace de prueba, sin barra final: `/home/USUARIO/domains/DOMINIO/public_html` |
-| Variable (opcional) | `MODO_PRUEBA` | `si` (por defecto) = no indexar; `no` cuando sea el sitio definitivo |
+| Variable (opcional) | `MODO_PRUEBA` | `no` (por defecto) = indexable por Google con `/wp-sitemap.xml`; `si` para no indexar en enlaces de prueba |
 | Variable (opcional) | `SEMBRAR` | `si` para volver a cargar el contenido inicial. Ojo: sobrescribe textos de lonas, páginas y menú editados en el admin. |
 
 Requisito: WordPress ya instalado en `RUTA_WP` (hPanel → Sitios web → instalar WordPress en el subdominio de prueba).

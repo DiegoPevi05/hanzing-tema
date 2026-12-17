@@ -10,7 +10,7 @@
 #                    /home/u123456789/domains/prueba.midominio.com/public_html
 #
 # Variables opcionales (misma pantalla → pestaña Variables):
-#   MODO_PRUEBA      "si" = pide a Google no indexar el sitio (enlace de prueba). Vacía = si.
+#   MODO_PRUEBA      "si" = pide a Google no indexar el sitio (enlace de prueba). Vacía = no (sitio público indexable).
 #   SEMBRAR          "si" = vuelve a cargar el contenido inicial (lonas, industrias, páginas, menú).
 #                    Sin ella, el contenido se carga la primera vez y cada vez que cambia semilla/VERSION.
 name: Desplegar Hanzing en Hostinger
@@ -32,7 +32,7 @@ jobs:
       SSH_PORT: ${{ secrets.SSH_PORT }}
       SSH_USER: ${{ secrets.SSH_USER }}
       RUTA_WP: ${{ secrets.RUTA_WP }}
-      MODO_PRUEBA: ${{ vars.MODO_PRUEBA || 'si' }}
+      MODO_PRUEBA: ${{ vars.MODO_PRUEBA || 'no' }}
       SEMBRAR: ${{ vars.SEMBRAR }}
     steps:
       - uses: actions/checkout@v4
@@ -103,7 +103,7 @@ jobs:
             wp option update hanzing_semilla_version "$VERSION" --quiet
           fi
 
-          # Enlace de prueba: que Google no lo indexe.
+          # En producción (MODO_PRUEBA != si): permitir indexación y activar /wp-sitemap.xml.
           if [ "$MODO_PRUEBA" = "si" ]; then wp option update blog_public 0 --quiet; else wp option update blog_public 1 --quiet; fi
 
           wp rewrite flush --quiet || true
