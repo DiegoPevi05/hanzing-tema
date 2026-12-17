@@ -27,4 +27,28 @@ if ( ! $otros ) {
 			<?php endforeach; ?>
 		</ul>
 	</div>
+	<?php
+	$motores_gal = array_filter( array(
+		'motor-soplador'   => 'Motor soplador vista lateral',
+		'motor-soplador-2' => 'Motor soplador vista posterior',
+		'motor-soplador-3' => 'Motor soplador detalle de rejilla y cable',
+		'motor-soplador-4' => 'Motor soplador boca de aire',
+		'stock-motores'    => 'Stock disponible de motores sopladores en almacén',
+	), fn( $a, $k ) => hanzing_foto_id( $k ) > 0, ARRAY_FILTER_USE_BOTH );
+	if ( $motores_gal ) :
+	?>
+		<div class="wrap otros__gal">
+			<h3 data-reveal>Motores sopladores y stock en almacén</h3>
+			<ul class="muestrario">
+				<?php $mi = 0; foreach ( $motores_gal as $mk => $malt ) : ?>
+					<li data-reveal style="--i:<?php echo (int) $mi++; ?>">
+						<figure>
+							<div class="muestrario__img"><?php echo hanzing_img( hanzing_foto_id( $mk ), '(min-width: 1000px) 18vw, 45vw', array( 'alt' => $malt ) ); ?></div>
+							<figcaption><?php echo esc_html( $malt ); ?></figcaption>
+						</figure>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+	<?php endif; ?>
 </section>

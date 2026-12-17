@@ -712,12 +712,27 @@ button { font: inherit; }
 .videos-grid { display: grid; gap: 2rem var(--gutter); margin-top: 2.5rem; align-items: start; }
 .videos-grid + .yt { margin-top: 2.5rem; }
 @media (min-width: 760px) { .videos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1060px) { .videos-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .video-card { margin: 0; display: grid; gap: 0.65rem; }
 .video-card video { width: 100%; max-height: 540px; border-radius: var(--radius); background: var(--field-deep); object-fit: contain; }
+.video-card--reel video { aspect-ratio: 4 / 5; max-height: 460px; object-fit: cover; }
 .video-card--wide video { aspect-ratio: 16 / 9; object-fit: cover; }
-.video-card figcaption { font-size: var(--step-small); font-weight: 600; color: var(--ink); }
+.video-card figcaption { display: grid; gap: 0.15rem; font-size: var(--step-small); font-weight: 600; color: var(--ink); }
+.video-card figcaption span { font-weight: 400; color: var(--muted); }
 
-/* Miniaturas en "También surtimos" */
+/* Franja de rollos individuales de 50 m */
+.rollos-strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 600px) { .rollos-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .rollos-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.rollos-strip figure { margin: 0; display: grid; gap: 0.6rem; text-align: center; }
+.rollos-strip__img { aspect-ratio: 3 / 4; overflow: clip; border-radius: var(--radius); background: #fff; padding: 0.75rem; display: grid; place-items: center; border: 1px solid var(--steel-2); }
+.rollos-strip__img img { width: 100%; height: 100%; object-fit: contain; transition: transform 500ms var(--ease-soft); }
+.rollos-strip figcaption { font-weight: 600; font-size: var(--step-small); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .rollos-strip figure:hover .rollos-strip__img img { transform: scale(1.04); } }
+
+/* Miniaturas y galería de motores en "También surtimos" */
 .otros__item { display: flex; align-items: center; gap: 1rem; min-width: 0; }
 .otros__thumb { flex: none; width: 64px; height: 64px; border-radius: var(--radius); overflow: clip; background: var(--steel); }
 .otros__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.otros__gal { margin-top: 3rem; display: grid; gap: 1.5rem; }
+.otros__gal h3 { color: var(--field); }

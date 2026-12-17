@@ -23,6 +23,36 @@ get_template_part( 'template-parts/page-hero', null, array(
 
 <?php get_template_part( 'template-parts/acomodo' ); ?>
 
+<?php
+$rollos_strip = array_filter( array(
+	'rollo-amarillo' => 'Amarillo',
+	'rollo-azul'     => 'Azul rey',
+	'rollo-blanco'   => 'Blanco',
+	'rollo-verde'    => 'Verde',
+	'rollo-rojo'     => 'Rojo',
+), fn( $n, $k ) => hanzing_foto_id( $k ) > 0, ARRAY_FILTER_USE_BOTH );
+if ( $rollos_strip ) :
+?>
+<section class="section" aria-labelledby="rollos-strip-title">
+	<div class="wrap">
+		<div class="head">
+			<h2 id="rollos-strip-title" data-reveal>Presentación en rollos de 50 m</h2>
+			<p class="lead" data-reveal style="--i:1">Rollos completos listos para envío desde una unidad, en colores de alta rotación y entrega inmediata.</p>
+		</div>
+		<ul class="rollos-strip">
+			<?php $ri = 0; foreach ( $rollos_strip as $rk => $rnom ) : ?>
+				<li data-reveal style="--i:<?php echo (int) $ri++; ?>">
+					<figure>
+						<div class="rollos-strip__img"><?php echo hanzing_img( hanzing_foto_id( $rk ), '(min-width: 900px) 18vw, 42vw', array( 'alt' => 'Rollo de lona FIERAFLEX en color ' . $rnom ) ); ?></div>
+						<figcaption><?php echo esc_html( $rnom ); ?></figcaption>
+					</figure>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+<?php endif; ?>
+
 <section class="section" aria-labelledby="compara-title">
 	<div class="wrap">
 		<div class="head">

@@ -53,15 +53,15 @@ get_template_part( 'template-parts/page-hero', null, array(
 			</ul>
 		<?php endif; ?>
 		<?php if ( ! empty( $ind['videos'] ) ) : ?>
-			<div class="videos-grid">
+			<div class="videos-grid <?php echo count( $ind['videos'] ) >= 3 ? 'videos-grid--three' : ''; ?>">
 				<?php foreach ( $ind['videos'] as $idx => $v ) : ?>
 					<?php
 					$vurl = ! empty( $v['mp4'] ) ? wp_get_attachment_url( (int) $v['mp4'] ) : '';
 					$vpos = ! empty( $v['poster'] ) ? wp_get_attachment_url( (int) $v['poster'] ) : '';
 					if ( ! $vurl ) { continue; }
 					?>
-					<figure class="video-card" data-reveal style="--i:<?php echo (int) $idx; ?>">
-						<video controls playsinline muted loop preload="metadata"<?php echo $vpos ? ' poster="' . esc_url( $vpos ) . '"' : ''; ?>>
+					<figure class="video-card video-card--reel" data-reveal style="--i:<?php echo (int) ( $idx % 3 ); ?>">
+						<video controls playsinline muted loop preload="none"<?php echo $vpos ? ' poster="' . esc_url( $vpos ) . '"' : ''; ?>>
 							<source src="<?php echo esc_url( $vurl ); ?>" type="video/mp4">
 						</video>
 						<?php if ( ! empty( $v['titulo'] ) ) : ?><figcaption><?php echo esc_html( $v['titulo'] ); ?></figcaption><?php endif; ?>

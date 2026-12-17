@@ -10,8 +10,9 @@ $almacen_fotos = array_filter( array(
 	'envios'         => 'Despacho y envíos de rollos a todo México',
 	'capas-lona'     => 'Estructura multicapa de PVC sobre tejido base de poliéster',
 ), fn( $alt, $key ) => hanzing_foto_id( $key ) > 0, ARRAY_FILTER_USE_BOTH );
-$v_almacen = get_option( 'hanzing_video', array() );
-$v_fabrica = get_option( 'hanzing_video_fabrica', array() );
+$v_almacen   = get_option( 'hanzing_video', array() );
+$v_fabrica   = get_option( 'hanzing_video_fabrica', array() );
+$v_operacion = get_option( 'hanzing_video_operacion', array() );
 ?>
 <section class="section">
 	<div class="wrap prose"><?php the_content(); ?></div>
@@ -38,29 +39,37 @@ $v_fabrica = get_option( 'hanzing_video_fabrica', array() );
 <?php endif; ?>
 <?php get_template_part( 'template-parts/equipo' ); ?>
 <?php $yt = hanzing_contacto( 'youtube_id' ); ?>
-<?php if ( $yt || ! empty( $v_fabrica['mp4'] ) || ! empty( $v_almacen['mp4'] ) ) : ?>
+<?php if ( $yt || ! empty( $v_fabrica['mp4'] ) || ! empty( $v_almacen['mp4'] ) || ! empty( $v_operacion['mp4'] ) ) : ?>
 <section class="section section--steel" aria-labelledby="video-title">
 	<div class="wrap">
 		<div class="head">
 			<h2 id="video-title" data-reveal>Míranos trabajar</h2>
-			<p class="lead" data-reveal style="--i:1">Conoce nuestro almacén y el proceso de fabricación. Más videos en <a class="link" href="<?php echo esc_url( hanzing_contacto( 'youtube' ) ); ?>" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
+			<p class="lead" data-reveal style="--i:1">Conoce nuestro almacén, carga de pedidos y proceso de fabricación. Más videos en <a class="link" href="<?php echo esc_url( hanzing_contacto( 'youtube' ) ); ?>" target="_blank" rel="noopener">nuestro canal de YouTube</a>.</p>
 		</div>
-		<?php if ( ! empty( $v_fabrica['mp4'] ) || ! empty( $v_almacen['mp4'] ) ) : ?>
-			<div class="videos-grid">
-				<?php if ( ! empty( $v_almacen['mp4'] ) ) : ?>
-					<figure class="video-card video-card--wide" data-reveal>
-						<video controls playsinline muted loop preload="metadata" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_almacen['poster'] ?? 0 ) ) ); ?>">
-							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_almacen['mp4'] ) ); ?>" type="video/mp4">
+		<?php if ( ! empty( $v_fabrica['mp4'] ) || ! empty( $v_almacen['mp4'] ) || ! empty( $v_operacion['mp4'] ) ) : ?>
+			<div class="videos-grid videos-grid--three">
+				<?php if ( ! empty( $v_operacion['mp4'] ) ) : ?>
+					<figure class="video-card video-card--reel" data-reveal>
+						<video controls playsinline preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_operacion['poster'] ?? 0 ) ) ); ?>">
+							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_operacion['mp4'] ) ); ?>" type="video/mp4">
 						</video>
-						<figcaption>Almacén FIERAFLEX con rollos listos para envío</figcaption>
+						<figcaption><strong>Almacén y logística en operación</strong><span>Montacargas, inventario y despacho de rollos</span></figcaption>
 					</figure>
 				<?php endif; ?>
 				<?php if ( ! empty( $v_fabrica['mp4'] ) ) : ?>
-					<figure class="video-card" data-reveal style="--i:1">
-						<video controls playsinline muted loop preload="metadata" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_fabrica['poster'] ?? 0 ) ) ); ?>">
+					<figure class="video-card video-card--reel" data-reveal style="--i:1">
+						<video controls playsinline preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_fabrica['poster'] ?? 0 ) ) ); ?>">
 							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_fabrica['mp4'] ) ); ?>" type="video/mp4">
 						</video>
-						<figcaption>Fábrica de lonas de PVC FIERAFLEX</figcaption>
+						<figcaption><strong>Fábrica de lonas de PVC</strong><span>Producción y control de calidad FIERAFLEX</span></figcaption>
+					</figure>
+				<?php endif; ?>
+				<?php if ( ! empty( $v_almacen['mp4'] ) ) : ?>
+					<figure class="video-card video-card--reel" data-reveal style="--i:2">
+						<video controls playsinline muted loop preload="none" poster="<?php echo esc_url( wp_get_attachment_url( (int) ( $v_almacen['poster'] ?? 0 ) ) ); ?>">
+							<source src="<?php echo esc_url( wp_get_attachment_url( (int) $v_almacen['mp4'] ) ); ?>" type="video/mp4">
+						</video>
+						<figcaption><strong>Anaqueles con stock disponible</strong><span>Rollos listos para envío a todo México</span></figcaption>
 					</figure>
 				<?php endif; ?>
 			</div>

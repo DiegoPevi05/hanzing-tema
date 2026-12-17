@@ -148,9 +148,12 @@ $lonas = array(
 		'galeria' => array(
 			array( 'brincolin.webp', 'Brincolín inflable multicolor en jardín' ),
 			array( 'inflable-rosa.webp', 'Castillo inflable rosa y azul cielo' ),
+			array( 'inflable-verde-azul.webp', 'Inflable con resbaladilla verde y amarilla' ),
 			array( 'inflable-naranja.webp', 'Resbaladilla inflable en naranja, azul y amarillo' ),
 			array( 'inflable-azul.webp', 'Brincolín inflable azul rey con rojo' ),
 			array( 'inflable-castillo-real.webp', 'Castillo inflable de uso rudo para renta' ),
+			array( 'inflable-castillo-rosa.webp', 'Castillo inflable rosa y azul terminado en obra' ),
+			array( 'camion-cobertor.webp', 'Tráiler protegido con lona amarilla de uso rudo' ),
 			array( 'lona-camionera.webp', 'Camión con caja cubierta de lona amarilla' ),
 		),
 	),
@@ -270,8 +273,17 @@ $fotos = array(
 	'capas-lona'            => array( 'capas-lona.webp', 'Diagrama de capas de PVC sobre tejido base de poliéster' ),
 	'stock-motores'         => array( 'stock-motores.webp', 'Stock de motores sopladores para inflables en almacén' ),
 	'motor-soplador'        => array( 'motor-soplador.webp', 'Motor soplador naranja para inflables y brincolines' ),
+	'motor-soplador-2'      => array( 'motor-soplador-2.webp', 'Motor soplador vista posterior' ),
+	'motor-soplador-3'      => array( 'motor-soplador-3.webp', 'Motor soplador detalle de rejilla y cable' ),
+	'motor-soplador-4'      => array( 'motor-soplador-4.webp', 'Motor soplador boca de aire' ),
+	'rollo-amarillo'        => array( 'rollo-amarillo.webp', 'Rollo de 50 m de lona FIERAFLEX amarilla' ),
+	'rollo-azul'            => array( 'rollo-azul.webp', 'Rollo de 50 m de lona FIERAFLEX azul rey' ),
+	'rollo-blanco'          => array( 'rollo-blanco.webp', 'Rollo de 50 m de lona FIERAFLEX blanca' ),
+	'rollo-verde'           => array( 'rollo-verde.webp', 'Rollo de 50 m de lona FIERAFLEX verde' ),
+	'rollo-rojo'            => array( 'rollo-rojo.webp', 'Rollo de 50 m de lona FIERAFLEX roja' ),
 	'cinta-mochilera'       => array( 'cinta-mochilera.webp', 'Rollo de cinta mochilera negra para confección' ),
 	'cobertores-reforzados' => array( 'cobertores-reforzados.webp', 'Cobertores reforzados de lona en azul, rojo y negro' ),
+	'camion-cobertor'       => array( 'camion-cobertor.webp', 'Tráiler protegido con cobertor de lona amarilla de uso rudo' ),
 	'lona-ruda'             => array( 'lona-ruda.webp', 'Camión protegido con lona de uso rudo amarilla' ),
 	'toldos-arq'            => array( 'toldos-arq.webp', 'Cubierta arquitectónica tensada de lona FIERAFLEX' ),
 	'velaria-nave'          => array( 'velaria-nave.webp', 'Nave techada con estructura de lona blanca' ),
@@ -307,6 +319,48 @@ update_option( 'hanzing_video', array(
 update_option( 'hanzing_video_fabrica', array(
 	'mp4'    => hz_seed_image( 'video-fabrica.mp4', 'Proceso de fabricación de lonas de PVC FIERAFLEX' ),
 	'poster' => hz_seed_image( 'video-fabrica-poster.webp', 'Fábrica de lonas FIERAFLEX' ),
+) );
+update_option( 'hanzing_video_operacion', array(
+	'mp4'    => hz_seed_image( 'video-operacion.mp4', 'Almacén, montacargas y despacho de rollos FIERAFLEX' ),
+	'poster' => hz_seed_image( 'video-operacion-poster.webp', 'Operación en almacén FIERAFLEX' ),
+) );
+update_option( 'hanzing_videos_portada', array(
+	array(
+		'mp4'    => hz_seed_image( 'video-operacion.mp4', 'Almacén, montacargas y despacho de rollos FIERAFLEX' ),
+		'poster' => hz_seed_image( 'video-operacion-poster.webp', 'Operación en almacén FIERAFLEX' ),
+		'titulo' => 'Almacén y logística en operación',
+		'nota'   => 'Inventario real, montacargas y despacho de rollos',
+	),
+	array(
+		'mp4'    => hz_seed_image( 'video-fabrica.mp4', 'Proceso de fabricación de lonas de PVC FIERAFLEX' ),
+		'poster' => hz_seed_image( 'video-fabrica-poster.webp', 'Fábrica de lonas FIERAFLEX' ),
+		'titulo' => 'Fábrica de lonas de PVC',
+		'nota'   => 'Línea de producción de alto peso molecular',
+	),
+	array(
+		'mp4'    => hz_seed_image( 'video-blackout-610.mp4', 'Video de producto: Lona Black out 610 FIERAFLEX' ),
+		'poster' => hz_seed_image( 'video-blackout-610-poster.webp', 'Lona Black out 610' ),
+		'titulo' => 'Lona Black out 610',
+		'nota'   => 'Opaca, versátil para carpas, cubiertas y banners',
+	),
+	array(
+		'mp4'    => hz_seed_image( 'video-blackout-680.mp4', 'Video de producto: Lona Black out 680 FIERAFLEX' ),
+		'poster' => hz_seed_image( 'video-blackout-680-poster.webp', 'Lona Black out 680' ),
+		'titulo' => 'Lona Black out 680',
+		'nota'   => 'Flexible y resistente para carpas de eventos',
+	),
+	array(
+		'mp4'    => hz_seed_image( 'video-blackout-800.mp4', 'Video de producto: Lona Black out 800 FIERAFLEX' ),
+		'poster' => hz_seed_image( 'video-blackout-800-poster.webp', 'Lona Black out 800' ),
+		'titulo' => 'Lona Black out 800',
+		'nota'   => 'Máxima tensión para velarias y naves',
+	),
+	array(
+		'mp4'    => hz_seed_image( 'video-inflables-1.mp4', 'Brincolín inflable fabricado con Brincolinera 610' ),
+		'poster' => hz_seed_image( 'video-inflables-1-poster.webp', 'Brincolín inflable en acción' ),
+		'titulo' => 'Inflables con Brincolinera 610',
+		'nota'   => 'Resistencia al uso rudo y colores vibrantes',
+	),
 ) );
 
 /* ---------- Logos ---------- */
@@ -399,14 +453,22 @@ $industrias = array(
 		'galeria' => array(
 			array( 'brincolin.webp', 'Brincolín inflable multicolor en jardín' ),
 			array( 'inflable-rosa.webp', 'Castillo inflable rosa y azul cielo' ),
+			array( 'inflable-verde-azul.webp', 'Inflable con resbaladilla verde y amarilla' ),
 			array( 'inflable-naranja.webp', 'Resbaladilla inflable de uso rudo' ),
 			array( 'inflable-azul.webp', 'Brincolín inflable azul rey con rojo' ),
 			array( 'inflable-castillo-real.webp', 'Castillo inflable fabricado con Brincolinera 610' ),
+			array( 'inflable-castillo-rosa.webp', 'Castillo inflable rosa y azul listo para renta' ),
 			array( 'stock-motores.webp', 'Stock inmediato de motores sopladores para inflables' ),
+			array( 'motor-soplador.webp', 'Motor soplador de aire para brincolines' ),
 		),
 		'videos' => array(
-			array( 'video-inflables-1.mp4', 'video-inflables-1-poster.webp', 'Brincolín inflable en acción' ),
-			array( 'video-inflables-2.mp4', 'video-inflables-2-poster.webp', 'Resbaladilla inflable con lona Brincolinera 610' ),
+			array( 'video-inflables-1.mp4', 'video-inflables-1-poster.webp', 'Castillo inflable multicolor en acción' ),
+			array( 'video-inflables-2.mp4', 'video-inflables-2-poster.webp', 'Resbaladilla inflable con Brincolinera 610' ),
+			array( 'video-inflables-3.mp4', 'video-inflables-3-poster.webp', 'Montaje y prueba de brincolín inflable' ),
+			array( 'video-inflables-4.mp4', 'video-inflables-4-poster.webp', 'Línea de inflables para renta en exterior' ),
+			array( 'video-inflables-5.mp4', 'video-inflables-5-poster.webp', 'Castillo inflable azul rey y rojo' ),
+			array( 'video-inflables-6.mp4', 'video-inflables-6-poster.webp', 'Resbaladilla acuática en azul cielo y amarillo' ),
+			array( 'video-inflables-7.mp4', 'video-inflables-7-poster.webp', 'Brincolín gigante verde, azul y amarillo' ),
 		),
 	),
 	'industrial' => array(
@@ -420,12 +482,13 @@ $industrias = array(
 		),
 	),
 	'transporte' => array(
-		'Transporte', 'lona-camionera.webp', 'Camión con caja cubierta de lona',
+		'Transporte', 'camion-cobertor.webp', 'Tráiler protegido con cobertor de lona amarilla FIERAFLEX',
 		'Cubiertas de uso rudo 100% impermeables para proteger tu carga en ruta contra lluvia, sol y fricción. Ideales para cajas, redilas y plataformas.',
 		array( 'lona-traslucida-610', 'lona-brincolinera-610' ),
 		'galeria' => array(
+			array( 'camion-cobertor.webp', 'Tráiler protegido con cobertor amarillo de lona de uso rudo' ),
 			array( 'lona-camionera.webp', 'Camión con caja cubierta de lona amarilla' ),
-			array( 'lona-ruda.webp', 'Tráiler protegido con lona de uso rudo impermeable' ),
+			array( 'lona-ruda.webp', 'Tráiler en ruta con lona impermeable de uso rudo' ),
 			array( 'cobertores-reforzados.webp', 'Cobertores reforzados de lona listos para ruta' ),
 		),
 	),

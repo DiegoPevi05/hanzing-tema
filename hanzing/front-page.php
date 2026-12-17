@@ -114,6 +114,8 @@ $video = get_option( 'hanzing_video', array() );
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/videos-portada' ); ?>
+
 <?php get_template_part( 'template-parts/descargas' ); ?>
 
 <?php get_template_part( 'template-parts/empresa' ); ?>
