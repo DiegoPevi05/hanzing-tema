@@ -4,7 +4,7 @@ $lonas = hanzing_lonas();
 ?>
 <?php
 get_template_part( 'template-parts/page-hero', null, array(
-	'foto'   => hanzing_foto_id( 'complementos' ),
+	'foto'   => hanzing_foto_id( 'fondo-rollos' ) ?: hanzing_foto_id( 'complementos' ),
 	'titulo' => 'Rollos de lona FIERAFLEX',
 	'lead'   => 'Lona de PVC sobre tejido de poliéster de alta resistencia, en rollos de 50 m y sin pedido mínimo. Elige por cuánto cuerpo necesita tu proyecto y cuánta luz debe pasar.',
 ) );

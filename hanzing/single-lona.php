@@ -60,6 +60,59 @@ get_template_part( 'template-parts/page-hero', null, array(
 	</div>
 </section>
 
+<?php if ( ! empty( $l['colores_galeria'] ) ) : ?>
+<section class="section section--steel" aria-labelledby="colores-title">
+	<div class="wrap">
+		<div class="head">
+			<h2 id="colores-title" data-reveal>Muestras de color disponibles</h2>
+			<p class="lead" data-reveal style="--i:1">Muestras reales de <?php echo esc_html( $l['titulo'] ); ?>. Consulta existencias por tono al cotizar.</p>
+		</div>
+		<ul class="muestrario">
+			<?php foreach ( $l['colores_galeria'] as $idx => $c ) : ?>
+				<?php if ( empty( $c['id'] ) ) { continue; } ?>
+				<li data-reveal style="--i:<?php echo (int) ( $idx % 5 ); ?>">
+					<figure>
+						<div class="muestrario__img"><?php echo hanzing_img( (int) $c['id'], '(min-width: 1000px) 18vw, (min-width: 600px) 30vw, 46vw', array( 'alt' => $l['titulo'] . ' en color ' . ( $c['nombre'] ?? '' ) ) ); ?></div>
+						<?php if ( ! empty( $c['nombre'] ) ) : ?><figcaption><?php echo esc_html( $c['nombre'] ); ?></figcaption><?php endif; ?>
+					</figure>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+<?php endif; ?>
+
+<?php if ( ! empty( $l['galeria'] ) || $l['video_url'] ) : ?>
+<section class="section" aria-labelledby="galeria-title">
+	<div class="wrap">
+		<div class="head">
+			<h2 id="galeria-title" data-reveal>En acción: aplicaciones reales</h2>
+			<p class="lead" data-reveal style="--i:1">Proyectos y muestras de <?php echo esc_html( $l['titulo'] ); ?> FIERAFLEX.</p>
+		</div>
+		<?php if ( $l['video_url'] ) : ?>
+			<div class="galeria__video-wrap" data-reveal>
+				<video class="galeria__video" controls playsinline preload="metadata"<?php echo $l['video_poster'] ? ' poster="' . esc_url( $l['video_poster'] ) . '"' : ''; ?>>
+					<source src="<?php echo esc_url( $l['video_url'] ); ?>" type="video/mp4">
+				</video>
+			</div>
+		<?php endif; ?>
+		<?php if ( ! empty( $l['galeria'] ) ) : ?>
+			<ul class="galeria">
+				<?php foreach ( $l['galeria'] as $idx => $gid ) : ?>
+					<?php $galt = get_post_meta( $gid, '_wp_attachment_image_alt', true ) ?: $l['titulo']; ?>
+					<li data-reveal style="--i:<?php echo (int) ( $idx % 3 ); ?>">
+						<figure>
+							<div class="galeria__img"><?php echo hanzing_img( $gid, '(min-width: 1000px) 30vw, (min-width: 600px) 48vw, 100vw', array( 'alt' => $galt ) ); ?></div>
+							<figcaption><?php echo esc_html( $galt ); ?></figcaption>
+						</figure>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+	</div>
+</section>
+<?php endif; ?>
+
 <?php if ( $l['specs'] ) : ?>
 <section class="section section--steel" aria-labelledby="params-title">
 	<div class="wrap">

@@ -7,20 +7,21 @@ defined( 'ABSPATH' ) || exit;
 
 function hanzing_otros_defaults() {
 	return implode( "\n", array(
-		'Membrana | Rollo de membrana. Pregunta por especificaciones.',
-		'Lona de uso rudo para camiones | Para cubrir cajas y cargas.',
-		'Motores de aire (sopladores) | Para inflables y brincolines.',
-		'Cinta mochilera | Complemento para confección.',
+		'Membrana | Rollo de membrana. Pregunta por especificaciones. | velaria-nave',
+		'Lona de uso rudo para camiones | Para cubrir cajas, redilas y cargas. | lona-ruda',
+		'Cobertores reforzados | Cobertores de lona reforzada listos para uso rudo. | cobertores-reforzados',
+		'Motores de aire (sopladores) | Sopladores en stock para inflables y brincolines. | motor-soplador',
+		'Cinta mochilera | Complemento resistente para confección y refuerzo. | cinta-mochilera',
 	) );
 }
 
-/** Lista de [nombre, descripción]. */
+/** Lista de [nombre, descripción, foto_key]. */
 function hanzing_otros() {
 	$rows = array();
 	foreach ( explode( "\n", (string) get_theme_mod( 'hz_otros', hanzing_otros_defaults() ) ) as $line ) {
 		$p = array_map( 'trim', explode( '|', $line ) );
 		if ( '' !== $p[0] ) {
-			$rows[] = array( $p[0], $p[1] ?? '' );
+			$rows[] = array( $p[0], $p[1] ?? '', $p[2] ?? '' );
 		}
 	}
 	return $rows;

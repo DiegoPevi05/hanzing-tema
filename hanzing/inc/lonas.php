@@ -39,8 +39,12 @@ add_action( 'init', function () {
 		'aplicacion_alt' => 'string',
 		'especificaciones' => 'string',
 		'ficha_id'       => 'integer',
-		'rollo'          => 'string',
-		'calibre'        => 'string',
+		'rollo'            => 'string',
+		'calibre'          => 'string',
+		'colores_galeria'  => 'string',
+		'galeria_ids'      => 'string',
+		'video_id'         => 'integer',
+		'video_poster_id'  => 'integer',
 	);
 	foreach ( $campos as $key => $type ) {
 		register_post_meta( 'lona', $key, array(
@@ -89,8 +93,12 @@ function hanzing_lona( $post = null ) {
 		'rollo'          => get_post_meta( $post->ID, 'rollo', true ) ?: 'Rollo de 50 m',
 		'calibre'        => get_post_meta( $post->ID, 'calibre', true ),
 		// Medida que se muestra: el gramaje o, si no tiene, el calibre (espesor).
-		'titulo'         => ( (int) get_post_meta( $post->ID, 'gramaje', true ) ? 'Lona ' : '' ) . get_the_title( $post ),
-		'medida'         => ( $g = (int) get_post_meta( $post->ID, 'gramaje', true ) ) ? $g . ' g/m²' : (string) get_post_meta( $post->ID, 'calibre', true ),
+		'titulo'          => ( (int) get_post_meta( $post->ID, 'gramaje', true ) ? 'Lona ' : '' ) . get_the_title( $post ),
+		'medida'          => ( $g = (int) get_post_meta( $post->ID, 'gramaje', true ) ) ? $g . ' g/m²' : (string) get_post_meta( $post->ID, 'calibre', true ),
+		'colores_galeria' => json_decode( (string) get_post_meta( $post->ID, 'colores_galeria', true ), true ) ?: array(),
+		'galeria'         => array_values( array_filter( array_map( 'absint', explode( ',', (string) get_post_meta( $post->ID, 'galeria_ids', true ) ) ) ) ),
+		'video_url'       => ( $v = (int) get_post_meta( $post->ID, 'video_id', true ) ) ? wp_get_attachment_url( $v ) : '',
+		'video_poster'    => ( $vp = (int) get_post_meta( $post->ID, 'video_poster_id', true ) ) ? wp_get_attachment_url( $vp ) : '',
 	);
 }
 

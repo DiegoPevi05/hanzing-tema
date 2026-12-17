@@ -32,7 +32,48 @@ get_template_part( 'template-parts/page-hero', null, array(
 	</div>
 </section>
 
-<section class="section section--steel" aria-labelledby="otras-ind-title">
+<?php if ( ! empty( $ind['galeria'] ) || ! empty( $ind['videos'] ) ) : ?>
+<section class="section section--steel" aria-labelledby="ind-galeria-title">
+	<div class="wrap">
+		<div class="head">
+			<h2 id="ind-galeria-title" data-reveal>Proyectos y aplicaciones reales</h2>
+			<p class="lead" data-reveal style="--i:1">Ejemplos de trabajo con lonas FIERAFLEX en <?php echo esc_html( mb_strtolower( $ind['nombre'] ) ); ?>.</p>
+		</div>
+		<?php if ( ! empty( $ind['galeria'] ) ) : ?>
+			<ul class="galeria">
+				<?php foreach ( $ind['galeria'] as $idx => $gid ) : ?>
+					<?php $galt = get_post_meta( $gid, '_wp_attachment_image_alt', true ) ?: $ind['nombre']; ?>
+					<li data-reveal style="--i:<?php echo (int) ( $idx % 3 ); ?>">
+						<figure>
+							<div class="galeria__img"><?php echo hanzing_img( $gid, '(min-width: 1000px) 30vw, (min-width: 600px) 48vw, 100vw', array( 'alt' => $galt ) ); ?></div>
+							<figcaption><?php echo esc_html( $galt ); ?></figcaption>
+						</figure>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+		<?php if ( ! empty( $ind['videos'] ) ) : ?>
+			<div class="videos-grid">
+				<?php foreach ( $ind['videos'] as $idx => $v ) : ?>
+					<?php
+					$vurl = ! empty( $v['mp4'] ) ? wp_get_attachment_url( (int) $v['mp4'] ) : '';
+					$vpos = ! empty( $v['poster'] ) ? wp_get_attachment_url( (int) $v['poster'] ) : '';
+					if ( ! $vurl ) { continue; }
+					?>
+					<figure class="video-card" data-reveal style="--i:<?php echo (int) $idx; ?>">
+						<video controls playsinline muted loop preload="metadata"<?php echo $vpos ? ' poster="' . esc_url( $vpos ) . '"' : ''; ?>>
+							<source src="<?php echo esc_url( $vurl ); ?>" type="video/mp4">
+						</video>
+						<?php if ( ! empty( $v['titulo'] ) ) : ?><figcaption><?php echo esc_html( $v['titulo'] ); ?></figcaption><?php endif; ?>
+					</figure>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+	</div>
+</section>
+<?php endif; ?>
+
+<section class="section <?php echo ( ! empty( $ind['galeria'] ) || ! empty( $ind['videos'] ) ) ? '' : 'section--steel'; ?>" aria-labelledby="otras-ind-title">
 	<div class="wrap">
 		<div class="bar"><h2 id="otras-ind-title" data-reveal>Otras industrias</h2></div>
 		<?php get_template_part( 'template-parts/industrias-grid', null, array( 'excluir' => $ind['id'] ) ); ?>

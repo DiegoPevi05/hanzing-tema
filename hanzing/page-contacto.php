@@ -37,7 +37,7 @@ $wa = preg_replace( '/\D/', '', hanzing_contacto( 'whatsapp' ) );
 				</div>
 				<div data-reveal style="--i:1">
 					<h2>Ubicación y envíos</h2>
-					<?php echo hanzing_img( hanzing_foto_id( 'equipo' ), '(min-width: 1000px) 30vw, 100vw', array( 'alt' => 'Equipo de Grupo Hanzing frente a los anaqueles de rollos de lona' ) ); ?>
+					<?php echo hanzing_img( hanzing_foto_id( 'envios' ) ?: hanzing_foto_id( 'equipo' ), '(min-width: 1000px) 30vw, 100vw', array( 'alt' => 'Envíos de rollos de lona FIERAFLEX a todo México' ) ); ?>
 					<p><?php echo nl2br( esc_html( hanzing_contacto( 'direccion' ) ) ); ?></p>
 					<p class="soft">Enviamos a todo México con paquetería en convenio. Revisamos la cobertura de tu localidad al cotizar.</p>
 					<?php if ( hanzing_contacto( 'mapa' ) ) : ?><p><a class="link" href="<?php echo esc_url( hanzing_contacto( 'mapa' ) ); ?>" target="_blank" rel="noopener">Abrir en Google Maps</a></p><?php endif; ?>
@@ -51,7 +51,7 @@ $wa = preg_replace( '/\D/', '', hanzing_contacto( 'whatsapp' ) );
 	</div>
 </section>
 <figure class="contact-photo" data-reveal>
-	<?php echo hanzing_img( hanzing_foto_id( 'rollos-colores' ), '100vw', array( 'alt' => 'Rollos de lona FIERAFLEX de colores' ) ); ?>
+	<?php echo hanzing_img( hanzing_foto_id( 'fondo-rollos' ) ?: hanzing_foto_id( 'rollos-colores' ), '100vw', array( 'alt' => 'Anaqueles con rollos de lona FIERAFLEX de colores' ) ); ?>
 </figure>
 <?php
 get_footer();

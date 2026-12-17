@@ -25,6 +25,8 @@ add_action( 'init', function () {
 	) );
 	register_term_meta( 'industria', 'foto_id', array( 'type' => 'integer', 'single' => true, 'show_in_rest' => true ) );
 	register_term_meta( 'industria', 'orden', array( 'type' => 'integer', 'single' => true, 'show_in_rest' => true ) );
+	register_term_meta( 'industria', 'galeria_ids', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true ) );
+	register_term_meta( 'industria', 'videos', array( 'type' => 'string', 'single' => true, 'show_in_rest' => true ) );
 } );
 
 /** Industrias en el orden elegido en el admin. */
@@ -51,6 +53,8 @@ function hanzing_industria( $term ) {
 		'url'     => get_term_link( $term ),
 		'texto'   => $term->description,
 		'foto_id' => (int) get_term_meta( $term->term_id, 'foto_id', true ),
+		'galeria' => array_values( array_filter( array_map( 'absint', explode( ',', (string) get_term_meta( $term->term_id, 'galeria_ids', true ) ) ) ) ),
+		'videos'  => json_decode( (string) get_term_meta( $term->term_id, 'videos', true ), true ) ?: array(),
 		'lonas'   => array_map( 'hanzing_lona', $lonas ),
 	);
 }

@@ -1,12 +1,11 @@
-# Créditos de imágenes
+# Créditos y optimización multimedia
 
-| Archivo | Origen | Licencia | Nota |
-|---|---|---|---|
-| `img/almacen-rollos.jpg` | Pexels (autor: Pixabay): https://www.pexels.com/photo/fabrics-factory-industry-manufacturing-236748/ | Licencia Pexels / CC0 (uso comercial libre) | Foto de portada: anaqueles de almacén con rollos pequeños. **No es el almacén de Grupo Hanzing** ni lona FIERAFLEX. Sustituir por una foto propia de los anaqueles cuando el cliente la tenga. |
-| `img/nave-rollos.jpg` | Unsplash: https://unsplash.com/photos/a-warehouse-filled-with-lots-of-large-white-pipes-wPzxDaQm8fE | Unsplash License (uso comercial libre, sin atribución obligatoria) | Foto de archivo para la portada. **No es el almacén de Grupo Hanzing** ni muestra lona FIERAFLEX: es una nave con rollos de material textil. Sustituir por una foto propia cuando el cliente la tenga (Apariencia › Personalizar › Portada). |
-| `img/muestra-amarilla.jpg` | Unsplash: https://unsplash.com/photos/a-close-up-of-a-yellow-tube-on-a-table-R2MEIeTFKUY | Unsplash License | Muestra ilustrativa para la Brincolinera 610 (no es lona FIERAFLEX). |
-| `img/hule-cristal.jpg` | Unsplash: https://unsplash.com/photos/clear-plastic-pack-on-white-surface-KJL2oh7Pf4I | Unsplash License | Muestra ilustrativa del Hule Cristal 0.60 mm (no es material FIERAFLEX). |
+Todas las fotografías, muestras de lona y videos en `semilla/img/` provienen del material oficial del cliente (Grupo Hanzing / FIERAFLEX y `grupohanzing.com`).
 
-`img/muestra-blanca-610.jpg` y `img/muestra-blanca-800.jpg` son variaciones (espejo y giro) de la muestra blanca del cliente (`lona-blanca.jpg`): todas las Black out son blancas.
+Se sustituyeron todas las fotos de archivo anteriores (`almacen-rollos`, `nave-rollos`, `muestra-amarilla`, `hule-cristal`) por fotografías reales del almacén, muestras y aplicaciones proporcionadas por el cliente.
 
-El resto de las imágenes proviene del sitio y los archivos del cliente (grupohanzing.com e `informacion_base/`); varias fueron generadas con IA por el cliente.
+## Optimización aplicada para web
+- **Fotografías y muestras:** convertidas a **WebP** (calidad 85, esfuerzo máximo) y redimensionadas a resoluciones web adecuadas (máximo 1920 px en héroes, 1400 px en aplicaciones/galerías y 1000–1200 px en muestras de color).
+- **Open Graph (`og-fieraflex.jpg`) y fichas técnicas descargables (`ficha-*.jpg`):** mantenidas en **JPEG progresivo optimizado** por compatibilidad con WhatsApp, redes sociales y descarga directa.
+- **Logos (`logo-*.png`):** conservados en **PNG** con transparencia.
+- **Videos (`video-*.mp4`):** recomprimidos en **H.264 (`yuv420p`) con `+faststart`** para reproducción progresiva instantánea, acompañados de carátulas (`*-poster.webp`).

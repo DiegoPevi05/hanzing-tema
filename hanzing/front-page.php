@@ -6,8 +6,9 @@
  * Solo azul noche, acero y naranja FIERAFLEX. Con "reducir movimiento" todo aparece en su estado final.
  */
 get_header();
-$lonas = hanzing_lonas();
-$foto  = (int) get_theme_mod( 'hz_portada_foto1' ) ?: hanzing_foto_id( 'almacen-rollos' ) ?: hanzing_foto_id( 'rollos-colores' );
+$lonas    = hanzing_lonas();
+$foto_mod = (int) get_theme_mod( 'hz_portada_foto1' );
+$foto     = ( $foto_mod && wp_attachment_is_image( $foto_mod ) ) ? $foto_mod : ( hanzing_foto_id( 'almacen-rollos' ) ?: hanzing_foto_id( 'rollos-colores' ) );
 $cifras = array(
 	array( '50 m', 'por rollo, más material por tu inversión' ),
 	array( get_theme_mod( 'hz_rango_gramaje', '580–800' ), 'g/m² en lonas de PVC' ),
@@ -23,7 +24,7 @@ $ventajas = array(
 $video = get_option( 'hanzing_video', array() );
 ?>
 <section class="home-hero a-hero">
-	<?php echo hanzing_img( $foto, '100vw', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => 'Anaqueles de almacén con rollos de material' ) ); ?>
+	<?php echo hanzing_img( $foto, '100vw', array( 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => 'Almacén de Grupo Hanzing con anaqueles de rollos de lona FIERAFLEX' ) ); ?>
 	<div class="wrap home-hero__wrap">
 		<div class="panel panel--hero a-hero__panel">
 			<h1 aria-label="<?php echo esc_attr( hanzing_portada( 'titulo' ) ); ?>"><span aria-hidden="true"><?php echo hanzing_animado_palabras( hanzing_portada( 'titulo' ) ); // phpcs:ignore -- escapado en la función. ?></span></h1>
